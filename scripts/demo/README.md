@@ -18,4 +18,4 @@ uv run python scripts/demo/dico_demo.py live --adapter <unzipped adapter folder>
 
 Unzip `qwen2.5-1.5b-lora-lambda2-seed13-final.zip` (from Fawwad; not in git). The first run downloads Qwen2.5-1.5B-Instruct. Live mode also prints the prompt, states that it runs a saved checkpoint, and prints the time to the answer.
 
-Status: exercised end to end only with a tiny randomly initialised local model. **Not yet run on the final adapter.** Cold-start time on a laptop: not measured yet.
+Status: exercised end to end only with a tiny randomly initialised local model. **Not yet run on the final adapter.** Its checksums match `HANDOFF.md` and its dev probabilities equal the committed files. Cold-start time on a laptop: not measured yet.
