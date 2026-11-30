@@ -1,0 +1,63 @@
+{
+  "title": "Same words, flipped order",
+  "author": "Group 9",
+  "slides": [
+    "slides/01-title.html",
+    "slides/02-flip.html",
+    "slides/03-labels.html",
+    "slides/04-length.html",
+    "slides/05-trap.html",
+    "slides/06-question.html",
+    "slides/07-method.html",
+    "slides/08-architecture.html",
+    "slides/09-design.html",
+    "slides/10-main.html",
+    "slides/11-table.html",
+    "slides/12-averaging.html",
+    "slides/13-loss.html",
+    "slides/14-errors.html",
+    "slides/15-limits.html",
+    "slides/16-next.html",
+    "slides/17-conclusion.html",
+    "slides/18-demo.html"
+  ],
+  "sources": [
+    "../../../../experiments/2026-11-30-results-track1/tables/main_results.csv",
+    "../../../../experiments/2026-11-30-results-track1/tables/main_results_long.csv",
+    "../../../../experiments/2026-11-30-results-track1/tables/hypotheses.csv",
+    "../../../../experiments/2026-11-30-results-track1/tables/ablations.csv",
+    "../../../../experiments/2026-11-25-decoder-final-track1/probabilities/qwen2.5-1.5b-lora-lambda2-seed13__forward.csv",
+    "../../../../experiments/2026-11-25-decoder-final-track1/probabilities/qwen2.5-1.5b-lora-lambda2-seed13__reverse.csv"
+  ],
+  "rules": {
+    "min_font_px": 24,
+    "safe_margin_px": 96,
+    "max_title_lines": 1,
+    "number_policy": "critical",
+    "title_selector": "[data-pcv-title], .dc-slide__title, h1",
+    "source_selector": "[data-pcv-source], .dc-source"
+  },
+  "glossary": [
+    "DiCo",
+    "NLI",
+    "SemEval",
+    "SoftCons",
+    "HardCons",
+    "DeBERTa",
+    "LoRA",
+    "EQ",
+    "FWD",
+    "BWD",
+    "NEG",
+    "symmetrized",
+    "Qwen",
+    "Shaheer",
+    "Saleh",
+    "Imran",
+    "Syed",
+    "Fawwad",
+    "Aqib",
+    "Raza",
+    "entailment"
+  ]
+}

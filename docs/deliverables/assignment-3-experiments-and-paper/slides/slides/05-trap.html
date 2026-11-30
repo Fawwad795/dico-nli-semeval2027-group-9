@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Being consistent is easy to fake</title>
+<link rel="stylesheet" href="/__pcv__/pcv.css">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/components/bundle.css">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<main data-pcv-slide id="host"></main>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="/design-system/components/bundle.js"></script>
+<script>
+const D = window.DicoSlides, h = React.createElement;
+ReactDOM.flushSync(() => ReactDOM.createRoot(document.getElementById('host')).render(
+  h(D.Slide, {"kicker": "The data", "title": "Being consistent is easy to fake", "lead": "Always saying Equivalence: perfectly consistent, mostly wrong", "number": 5, "footer": "Group 9", source: h(D.SourceNote,{"path": "experiments/2026-11-30-results-track1/tables/main_results.csv", "seeds": "none", "dataCommit": "588968e", "note": "Always Equivalence, one run"})}, h(D.MetricReadout,{"metrics": [{"name": "Weighted F1", "value": 0.11, "note": "right answers, per label"}, {"name": "SoftCons", "value": 1.0, "note": "answers agree when flipped"}, {"name": "HardCons", "value": 0.314, "note": "both orders are right"}]}))));
+window.PCV_READY = document.fonts.ready;
+</script>
+</body>
+</html>
