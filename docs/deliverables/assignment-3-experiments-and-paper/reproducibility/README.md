@@ -117,4 +117,9 @@ Run on 30 November 2026, macOS 26 (Apple silicon), uv 0.9, on the zip of the bra
 3. `uv run pytest`: see the result recorded below.
 4. `PYTHONIOENCODING=utf-8 uv run jupyter execute notebooks/assignment-3/03_results_and_ablations.ipynb`, then a byte comparison of the regenerated `tables/` with the copy in the zip.
 
-Result: RESULT_PLACEHOLDER
+Result:
+
+- The zip was 7.4 MB. `uv sync` and the data clone completed without error.
+- `uv run pytest`: 194 passed, 1 skipped. The skipped test (`tests/unit/test_experiments.py`) needs a git checkout to read a commit, which an extracted zip is not.
+- Notebook 03 ran in 19.9 s. The regenerated `tables/` folder is byte-identical to the one in the zip (`diff -r` reports nothing). Its `config.json` records `repo_commit: unknown`, as expected outside a git checkout.
+- Steps 5 and 6 were not rerun: they need a Modal account and are recorded by their run logs instead. Notebooks 01 and 02 read the fetched waves under `artifacts/`, which only exist after those steps.
