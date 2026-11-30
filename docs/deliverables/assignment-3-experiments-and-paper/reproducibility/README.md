@@ -59,7 +59,7 @@ PYTHONIOENCODING=utf-8 uv run python scripts/modal/fetch_wave.py --run-id 2026-1
 PYTHONIOENCODING=utf-8 uv run jupyter execute notebooks/assignment-3/01_lambda_selection.ipynb
 ```
 
-Expected: 16 jobs (zero-shot and LoRA at lambda 0, 0.25, 0.5, 1 and 2, seeds 13, 42 and 1234), 410 to 509 s of training per 1.5B job, about $2 billed. The fetch reports 16 of 16 complete. The notebook writes `lambda_selection.json` with `chosen_lambda: 2.0`. Commit and push it before the next fetch, so the order is on record.
+Expected: 16 jobs (zero-shot and LoRA at lambda 0, 0.25, 0.5, 1 and 2, seeds 13, 42 and 1234), 410 to 509 s of training per 1.5B job, about $2 billed. Both fetches of the recorded runs returned 64 of 64 expected files (`findings.md` of the run folder). The notebook writes `lambda_selection.json` with `chosen_lambda: 2.0`. Commit and push it before the next fetch, so the order is on record.
 
 ### 6. GPU runs, wave B (needs Modal), and the development fetch
 

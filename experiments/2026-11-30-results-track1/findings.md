@@ -15,7 +15,7 @@ Built by `notebooks/assignment-3/03_results_and_ablations.ipynb` from the final 
 |---|---|---|
 | H4: zero-shot far below DeBERTa on all three scores | Supported | Zero-shot minus DeBERTa, single pass: weighted F1 -0.539 ± 0.015, SoftCons -0.733 ± 0.010, HardCons -0.723 ± 0.013, all shown lower |
 | H5: LoRA lambda 0 recovers most of the weighted F1 gap; its single-pass SoftCons stays below the encoder's | Supported | (a) r = 0.997, 1.031 and 1.027 for seeds 13, 42 and 1234, every seed at least 0.5. (b) SoftCons -0.075 ± 0.015, shown lower |
-| H6: the consistency term raises single-pass SoftCons without lowering weighted F1 | Contradicted under the pre-registered criterion: SoftCons not shown higher | Lambda 2 minus lambda 0, single: SoftCons +0.016 ± 0.011, intervals [-0.015, +0.052], [-0.018, +0.025], [+0.000, +0.052], not shown; weighted F1 +0.007 ± 0.012, non-inferior |
+| H6: the consistency term raises single-pass SoftCons without lowering weighted F1 | Contradicted under the pre-registered criterion: SoftCons not shown higher | Lambda 2 minus lambda 0, single: SoftCons +0.016 ± 0.011, intervals for seeds 13, 42 and 1234 [-0.018, +0.025], [+0.000, +0.052], [-0.015, +0.052], all including zero (seed 42's lower bound is exactly 0), not shown; weighted F1 +0.007 ± 0.012, non-inferior |
 | H7: symmetrized decoding raises HardCons and weighted F1, not only SoftCons | Not supported: HardCons rises, weighted F1 is not shown | Proposed system, symmetrized minus single: HardCons +0.071 ± 0.012 shown higher, SoftCons +0.095 ± 0.004 shown higher, weighted F1 +0.016 ± 0.007 not shown (two of three intervals include zero) |
 
 "Not shown" means the data do not separate the systems. It is not evidence of no effect.
