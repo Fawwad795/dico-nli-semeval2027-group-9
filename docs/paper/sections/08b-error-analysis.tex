@@ -1,5 +1,43 @@
-% Placeholder. Ahmad Imran replaces this file; keep the heading and the label.
 \subsection{Error Analysis}
 \label{sec:errors}
 
-\emph{Written by Ahmad Imran; arrives with their pull request.}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{error-f5-error-rates.pdf}
+\caption{Error rates by eligible gold instances and data factors, mean and sample standard deviation over three seeds. The token-based factor groups overlap. LoRA results use symmetrized decoding.}
+\label{fig:error-rates}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Error category & Eligible $n$ & LoRA $\lambda=2$ & LoRA $\lambda=0$ & DeBERTa \\
+\midrule
+Direction flip & 380 & $0.011\pm0.000$ & $0.011\pm0.000$ & $0.008\pm0.000$ \\
+Granularity & 554 & $0.036\pm0.006$ & $0.043\pm0.006$ & $0.079\pm0.008$ \\
+Spurious relation & 106 & $0.333\pm0.014$ & $0.333\pm0.029$ & $0.355\pm0.030$ \\
+Missed relation & 554 & $0.087\pm0.011$ & $0.083\pm0.013$ & $0.079\pm0.005$ \\
+\midrule
+Numeral or quantifier & 97 & $0.124\pm0.018$ & $0.127\pm0.012$ & $0.168\pm0.006$ \\
+Preposition difference & 229 & $0.183\pm0.008$ & $0.194\pm0.013$ & $0.250\pm0.015$ \\
+One-word substitution & 139 & $0.199\pm0.011$ & $0.201\pm0.014$ & $0.199\pm0.027$ \\
+Token containment & 186 & $0.065\pm0.019$ & $0.061\pm0.006$ & $0.084\pm0.014$ \\
+\bottomrule
+\end{tabular}
+\caption{Error rates on eligible gold instances (top) and among rule-tagged instances (bottom). Mean and sample standard deviation over three seeds; LoRA uses symmetrized decoding. Factor groups overlap. Source: \texttt{category\_rates.csv} in the error-analysis run folder.}
+\label{tab:error-rates}
+\end{table*}
+
+We analyze the final predictions for the symmetrized $\lambda=2$ system, the $\lambda=0$ comparison, and DeBERTa, using seeds 13, 42, and 1234. Category families were specified in the shared plan before the final runs; the exact token lists and implementation were written on 3 December 2026, after final predictions were available. Thus the exact tags are retrospective. They can overlap and identify surface properties, not the cause of a mistake. Confusion rates use gold instances eligible for each error; factor rates use tagged instances; pair outcomes use 277 reversible pairs. The run folder is \texttt{experiments/2026-12-03-error-}\allowbreak\texttt{analysis-final-track1/}; definitions, per-seed counts and denominators are in its \texttt{tables/category\_rates\_per\_seed.csv}.
+
+\Cref{tab:error-rates} summarizes the rates. For the proposed system, a gold negative is predicted as a relation in $0.333\pm0.014$ of the 106 negative instances. A gold relation is predicted negative in $0.087\pm0.011$ of 554 related instances. Granularity errors affect $0.036\pm0.006$ of those 554 instances, while direction flips affect $0.011\pm0.000$ of the 380 directional instances. Of the 277 reversible pairs, a mean of 241 are correct in both directions, 12 are consistent but wrong, and 24 are inconsistent with both directions wrong. A negative answer to a reversible pair is incompatible under the official scorer even when both orders receive that same answer. Across the three seeds, 73 development instances are errors in all seeds.
+
+The model errs on $0.183\pm0.008$ of 229 instances whose token sets differ in a listed preposition and $0.199\pm0.011$ of 139 instances tagged as one-word substitutions; the rates are $0.124\pm0.018$ for 97 numeral-or-quantifier instances and $0.065\pm0.019$ for 186 containment instances. These tags are not a manual linguistic analysis; \cref{fig:error-rates} compares the three systems. The pilot study also identified prepositions and near-synonymy as error sources \citep{apaolaza-larraya-etal-2026-assessing}. For example, the seeded stable-error sample includes ``in Belgian bus crash'' and ``in Belgian coach crash'', labelled equivalent but predicted negative; the sample and both predictions where available are in the run folder under \texttt{tables/examples.csv}.
+
+Errors occur on $0.069\pm0.004$ of the 282 instances where the length cue agrees with the label and $0.230\pm0.016$ of 368 where it is uninformative. The misleading-cue slice has only ten instances. Error rates are $0.060\pm0.015$ for 67 instances whose two phrases occur in train and $0.214\pm0.017$ for 387 where neither does. These descriptive differences may reflect lexical overlap, phrase difficulty, and other confounders; they do not establish the reason for the errors.
+
+Compared with symmetrized $\lambda=0$, symmetrized $\lambda=2$ corrects a mean $12.3\pm5.8$ instances and introduces $10.3\pm1.5$ errors per seed. Symmetrizing $\lambda=2$ corrects $26.0\pm2.6$ and introduces $15.7\pm2.1$ errors relative to single-pass decoding. These paired counts are descriptive; inferential comparisons are reported separately. Without reversed negatives, symmetrized $\lambda=2$ predicts negative on a mean 16 reversible pairs rather than 24, but correctly classifies 55 rather than 70.7 of the 106 gold negatives. Counts are in the run folder under \texttt{tables/changed\_errors.csv} and \texttt{tables/negative\_counts.csv}.
+
+A seed-13 sample of 40 stable errors has been prepared for independent annotation by two judges. It contains 34 distinct source pairs, so an item-level bootstrap would treat some reversed twins as independent. Their judgments and agreement estimates are pending, so we make no claim about the prevalence of ambiguous or incorrect gold labels. The sample and seeded demo cases are recorded with the analysis outputs.

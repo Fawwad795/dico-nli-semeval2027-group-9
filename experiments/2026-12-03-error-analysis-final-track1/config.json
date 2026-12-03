@@ -14,6 +14,7 @@
   "rules_timing": "Issue 25 fixed category families before final runs; exact word lists and implementation written 2026-12-03 after final predictions were available.",
   "length_buckets": "total pair words: short <= 4, medium 5-7, long > 7",
   "repository_base": "32a3426cfd46b347af03e1cf010a0c7c70c2fb2e",
-  "working_tree": "uncommitted analysis code; commit identity to be recorded when committed",
-  "judgments": "two independent human judgments pending"
+  "working_tree": "analysis code was uncommitted at run time; the exact code hash is recorded above and was later committed at analysis_code_commit",
+  "judgments": "two independent human judgments pending",
+  "analysis_code_commit": "ac698750b29cc53c2319503fdd47fd77a0ca0308"
 }
