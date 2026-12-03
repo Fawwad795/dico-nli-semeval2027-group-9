@@ -1,0 +1,19 @@
+{
+  "analysis_code_sha256": "8b3345120d92f6a4fe760df75e9df491977ff1f80059a71beb113281e0a43e14",
+  "data_commit": "588968e610197ddc4c440314701cbc587afc4c1b",
+  "run_date": "2026-12-03",
+  "seed_draws": 13,
+  "model_seeds": [
+    13,
+    42,
+    1234
+  ],
+  "chosen_lambda": 2,
+  "source_run": "experiments/2026-11-25-decoder-final-track1",
+  "execution": "uv run jupyter execute notebooks/assignment-3/04_error_analysis.ipynb",
+  "rules_timing": "Issue 25 fixed category families before final runs; exact word lists and implementation written 2026-12-03 after final predictions were available.",
+  "length_buckets": "total pair words: short <= 4, medium 5-7, long > 7",
+  "repository_base": "32a3426cfd46b347af03e1cf010a0c7c70c2fb2e",
+  "working_tree": "uncommitted analysis code; commit identity to be recorded when committed",
+  "judgments": "two independent human judgments pending"
+}
