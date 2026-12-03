@@ -6,8 +6,8 @@ To rerun, use the pinned dataset in `datasets/dico-nli.json`, run `uv sync`, and
 
 ## Independent ambiguity judgments
 
-- Ahmad works in `tables/ambiguity_sample_ahmad.csv`; Shaheer works in `tables/ambiguity_sample_shaheer.csv`. Each file contains the same 40 seeded stable-error instances and the gold label, but no model predictions or other judge's answers.
-- For each row, enter `clearly right`, `arguable`, or `likely wrong` in your judgment column, and a short explanation in the reason column. Work independently without viewing the other judge's completed file.
+- Ahmad accepted the ratings in `tables/ambiguity_sample_ahmad_completed.csv`, prepared with AI assistance as recorded in the project disclosure. Shaheer works independently in `tables/ambiguity_sample_shaheer.csv`, which has the same 40 instances and gold labels without model predictions or Ahmad's answers. Shaheer should complete his file before looking at Ahmad's completed file.
+- For each row, Shaheer enters `clearly right`, `arguable`, or `likely wrong` in his judgment column and a short explanation in the reason column, without viewing Ahmad's completed file.
 - Keep instance IDs unchanged. After both judgments are complete, use the helper below to align the files by instance ID and calculate the 3 by 3 matrix, raw agreement, linearly weighted kappa, and the percentile bootstrap interval over items. The helper rejects incomplete or mismatched files; it reports the number of non-degenerate bootstrap draws.
 
 ```python
@@ -15,10 +15,10 @@ from dico_nli.errors import agreement_from_files
 from pprint import pprint
 
 result = agreement_from_files(
-    'experiments/2026-12-03-error-analysis-final-track1/tables/ambiguity_sample_ahmad.csv',
+    'experiments/2026-12-03-error-analysis-final-track1/tables/ambiguity_sample_ahmad_completed.csv',
     'experiments/2026-12-03-error-analysis-final-track1/tables/ambiguity_sample_shaheer.csv',
 )
 pprint(result)
 ```
 
-Matrix order is `clearly right`, `arguable`, `likely wrong`. The sample contains 40 instances from 34 source pairs; the planned item-level bootstrap does not account for the dependence of reversed twins. No human judgments or agreement values are assumed before the two people complete their files. Do not rerun the analysis over completed judgment files without first preserving those files separately.
+Matrix order is `clearly right`, `arguable`, `likely wrong`. The sample contains 40 instances from 34 source pairs; the planned item-level bootstrap does not account for the dependence of reversed twins. Ahmad has accepted his ratings; Shaheer's ratings and agreement values remain pending. Do not rerun the analysis over completed judgment files without first preserving those files separately.
