@@ -1,0 +1,10 @@
+system,stable_error_instances
+lambda0_single,77
+lambda0_single-norevneg,84
+lambda0_symmetrized,73
+lambda0_symmetrized-norevneg,77
+lambda2_single,78
+lambda2_single-norevneg,83
+lambda2_symmetrized,73
+lambda2_symmetrized-norevneg,72
+deberta,80
