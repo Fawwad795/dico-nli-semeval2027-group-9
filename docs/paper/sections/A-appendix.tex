@@ -56,3 +56,175 @@ Every reported number traces to a file in the project repository. The folder \no
 \caption{Validation weighted F1 per epoch for every trained run, by seed; a star marks the kept epoch. Source: \texttt{tables/training\_history.csv} in the final-runs folder.}
 \label{fig:curves}
 \end{figure*}
+
+\section{Additional Results}
+\label{app:more-results}
+
+This appendix continues \cref{sec:results}. Every number comes from the same tables.
+
+\subsection{The consistency weight}
+\label{sec:results-lambda}
+
+\paragraph{Measurement.} \Cref{fig:lambda} shows the evidence behind the choice of $\lambda$, all of it on validation data. The single-pass validation weighted F1 means are 0.788, 0.792, 0.789, 0.787 and 0.795 for $\lambda = 0$, 0.25, 0.5, 1 and 2, with standard deviations of 0.016 to 0.022 across seeds. Validation \HardCons{} is highest at $\lambda = 1$ (single 0.775, symmetrized 0.858), where the spread across seeds is also among the widest (0.042 single) and where one seed kept its first epoch, the only run of the grid to do so. % experiments/2026-11-25-decoder-final-track1/tables/validation_grid.csv
+On development data, which played no part in the choice, the single-pass weighted F1 of the four grid values lies between 0.810 and 0.823 (\cref{tab:main}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{results-f2-validation-vs-lambda}
+\caption{Validation weighted F1 and \HardCons{} against $\lambda$, mean and standard deviation over three seeds, single pass and symmetrized. $\lambda = 0$ is the comparison system and was not in the selection grid. Source: \texttt{experiments/\allowbreak{}2026-11-25-decoder-final-track1/\allowbreak{}tables/\allowbreak{}validation\_grid.csv}.}
+\label{fig:lambda}
+\end{figure*}
+
+\paragraph{Interpretation.} The validation curve is flat within its seed spread, so the selection rule picked the upper edge of the grid by a margin smaller than the noise. On development data the four grid values lie within 0.013 of each other on single-pass weighted F1, about the size of one seed's spread.
+
+\subsection{Errors by label}
+\label{sec:results-labels}
+
+\paragraph{Measurement.} \NO{} is the weakest label of every trained system. For the proposed system single pass its F1 is \resms{0.605}{0.024}, against 0.822 to 0.886 for the other three labels; DeBERTa has the same ordering (0.627 against 0.781 to 0.874). \Cref{tab:labels} gives the false positives and false negatives per label. The decoder answers \NO{} more often than gold (119.7 predictions against 106) and is wrong on about 51 of them, while it misses about 38 of the gold negatives. It confuses the two directions rarely: two to three \FW{} answers for gold \BW{} per seed and the same the other way, against 156 for the untrained model. % tables/secondary.csv
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{DeBERTa} & \multicolumn{2}{c}{$\lambda = 2$, single} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Label & FP & FN & FP & FN \\
+\midrule
+\EQ{} & 41.0 & 36.0 & 18.3 & 39.7 \\
+\FW{} & 22.0 & 29.0 & 25.0 & 19.0 \\
+\BW{} & 21.7 & 25.7 & 23.0 & 21.3 \\
+\NO{} & 43.7 & 37.7 & 51.3 & 37.7 \\
+\midrule
+Pred. \NO{} (gold 106) & \multicolumn{2}{c}{112.0} & \multicolumn{2}{c}{119.7} \\
+Rev.\ pairs answered \NO{} & \multicolumn{2}{c}{26.3} & \multicolumn{2}{c}{36.3} \\
+\bottomrule
+\end{tabular}
+\caption{False positives (FP) and false negatives (FN) per label, mean over three seeds, single pass. A reversible pair answered \NO{} in at least one order is an error in that order and counts as incompatible in \SoftCons{}. Source: \texttt{tables/\allowbreak{}secondary.csv}; confusion matrices in \texttt{tables/\allowbreak{}confusion\_*.csv}.}
+\label{tab:labels}
+\end{table}
+
+The two systems err differently on \EQ{}: the encoder predicts it 41 times wrongly, the decoder 18 times, while the decoder misses it slightly more often (39.7 against 36.0). Symmetrized decoding lowers the decoder's \NO{} answers on reversible pairs from 36.3 to 24.0 but leaves its total \NO{} count almost unchanged (118.7). \Cref{fig:negatives} shows both counts across $\lambda$: neither moves with the consistency weight beyond its seed spread, which at $\lambda = 1$ is wide (94.7 $\pm$ 34.4 \NO{} answers).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{results-f3-negative-vs-lambda}
+\caption{Left: predicted \NO{} over all development instances, against the gold 106. Right: reversible pairs answered \NO{} in at least one order, where the correct count is 0. Mean and standard deviation over three seeds.}
+\label{fig:negatives}
+\end{figure*}
+
+\paragraph{Interpretation.} The preliminary single-seed run left open whether the consistency term suppresses \NO{}. The final runs do not show it: the low count at $\lambda = 1$ in the preliminary seed is one end of a wide spread, not a trend. \NO{} errors are also what keeps symmetrized \SoftCons{} below 1. The scorer counts a \NO{} answer on a reversible pair as incompatible, so the proposed system's symmetrized \SoftCons{} of 0.913 is one minus the share of the 277 pairs it answers \NO{} (24.0 pairs, 0.087).
+
+\subsection{Pair outcomes}
+\label{sec:results-pairs}
+
+\paragraph{Measurement.} \Cref{fig:pairs} splits the 277 reversible pairs by outcome. Symmetrized decoding empties the ``inconsistent, one direction right'' class for every decoder (from 31.3 pairs to 0 at $\lambda = 2$). Of those pairs, about 20 become correct in both orders (221.3 to 241.0) and the rest become consistent but wrong (5.3 to 12.0) or wrong in both orders (19.0 to 24.0). The encoder's twin-only variant also empties that class (14.7 to 0) and gains 6.4 correct pairs. % tables/secondary.csv
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{results-f4-pair-outcomes}
+\caption{Outcomes of the 277 reversible pairs, mean over seeds. ``Twin'' is the twin-only symmetrized decoding of DeBERTa.}
+\label{fig:pairs}
+\end{figure*}
+
+\paragraph{Interpretation.} Symmetrization resolves a disagreement between the two orders in favour of the more confident one. Most of the time that order is right, which is why \HardCons{} rises; when it is wrong, the pair becomes consistently wrong, which is why weighted F1 rises much less.
+
+\subsection{Do the conclusions hold?}
+\label{sec:results-robustness}
+
+\paragraph{Across seeds.} Every verdict above needs all three seeds to agree. The decoding gain in \HardCons{} holds on every seed for both main decoders ($\lambda = 0$ and 2) and for the encoder; the decoder's lead over the encoder does not hold on seed 13.
+
+\paragraph{Across subsets.} The slices of \texttt{tables/\allowbreak{}subgroups.csv} are descriptive and carry no verdict. The decoding gain in \HardCons{} is positive on every length group and every train-overlap group, largest on long pairs (+0.109) and on pairs with no phrase seen in training (+0.096), and close to zero on the 67 instances whose two phrases both occur in training, where both decodings are near the ceiling (\HardCons{} 0.987). The proposed system's lead over the encoder is concentrated in short and medium pairs; on the 139 long instances the two are level (weighted F1 0.740 $\pm$ 0.042 against 0.751 $\pm$ 0.014). Both systems score about 0.94 weighted F1 on the doubly seen instances and 0.75 to 0.79 on the 387 with neither phrase seen, so train overlap raises the absolute scores of both. The misleading length-cue slice has 10 instances and is too small to read.
+
+\paragraph{Across metrics.} \SoftCons{} and \HardCons{} agree in direction on every decoding comparison. Weighted F1 follows them in sign but not in size, which is the gap between H7's \HardCons{} and weighted F1 parts in \cref{sec:ablations}.
+
+\section{Cost per Run}
+\label{app:cost}
+
+\Cref{tab:cost} gives the cost of one run of each system; \cref{sec:comparison} discusses the trade-offs.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}N{0.20\textwidth}ccccccN{0.22\textwidth}@{}}
+\toprule
+System & Trained param. & GPU & Train min & GPU \$ & Peak GB & Passes & Exposed for inspection \\
+\midrule
+DeBERTa-v3-base & 184.4M & T4 & 2.3 & 0.023 & not recorded & 1 (2) & label probabilities, encoder attention \\
+Qwen2.5-1.5B zero-shot & 0 & L4 & 0 & 0 & 8.7 & 1 (2) & label probabilities, readable prompt \\
+LoRA 1.5B, $\lambda = 0$ & 4.36M & L4 & 7.2 & 0.096 & 16.2 & 1 (2) & label probabilities, readable prompt \\
+LoRA 1.5B, $\lambda = 2$ & 4.36M & L4 & 7.8 & 0.104 & 16.2 & 1 (2) & label probabilities, readable prompt \\
+LoRA 0.5B, $\lambda = 2$ & 2.16M & L4 & 5.6 & 0.075 & 5.9 & 1 (2) & label probabilities, readable prompt \\
+\bottomrule
+\end{tabular}
+\caption{Cost per run, mean over three seeds. GPU dollars are training seconds times Modal's listed rate (L4 \$0.000222, T4 \$0.000164 per second, modal.com/pricing, read 30 November 2026), without CPU, memory, start-up or scoring; the 32 decoder jobs were billed \$3.87 in all. Passes: forward passes per prediction, symmetrized in parentheses. The systems ran on different GPUs, so the times are not a speed comparison. The encoder's parameter count is from loading \texttt{microsoft/deberta-v3-base} with a four-way head on a CPU.}
+\label{tab:cost}
+\end{table*}
+% run_costs.csv (decoder); experiments/2026-09-29-deberta-base-track1/runs/seed*.json (141.0, 139.9, 140.4 s)
+
+\section{Ablation Table and Error Rates}
+\label{app:ablations}
+
+\Cref{tab:ablations} gives every ablation comparison discussed in \cref{sec:ablations}, with its per-seed intervals and verdict. \Cref{fig:error-rates} draws the error rates of \cref{tab:error-rates}.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}N{0.20\textwidth}llccccl@{}}
+\toprule
+A minus B & Dec. & Metric & Mean $\pm$ SD & Seed 13 & Seed 42 & Seed 1234 & Verdict \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{1. Task adaptation (H4, H5)}} \\
+LoRA $\lambda = 0$ $-$ zero-shot & sing. & WF1 & \resms{+0.549}{0.007} & [+0.509, +0.603] & [+0.504, +0.596] & [+0.494, +0.590] & shown higher \\
+ & sing. & \HardCons{} & \resms{+0.694}{0.004} & [+0.633, +0.746] & [+0.640, +0.752] & [+0.636, +0.755] & shown higher \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{2. Consistency term (H6)}} \\
+$\lambda = 2$ $-$ $\lambda = 0$ & sing. & \SoftCons{} & \resms{+0.016}{0.011} & [$-$0.018, +0.025] & [+0.000, +0.052] & [$-$0.015, +0.052] & not shown \\
+ & sing. & WF1 & \resms{+0.007}{0.012} & [$-$0.010, +0.016] & [$-$0.016, +0.011] & [+0.002, +0.038] & not shown, NI \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{3. Symmetrized decoding (H7)}} \\
+$\lambda = 2$: symmetrized $-$ single & & \HardCons{} & \resms{+0.071}{0.012} & [+0.048, +0.112] & [+0.032, +0.087] & [+0.046, +0.109] & shown higher \\
+ & & WF1 & \resms{+0.016}{0.007} & [$-$0.010, +0.028] & [$-$0.004, +0.033] & [+0.004, +0.042] & not shown, NI \\
+$\lambda = 0$: symmetrized $-$ single & & \HardCons{} & \resms{+0.085}{0.004} & [+0.052, +0.117] & [+0.052, +0.117] & [+0.058, +0.125] & shown higher \\
+ & & WF1 & \resms{+0.019}{0.006} & [$-$0.006, +0.034] & [$-$0.000, +0.037] & [+0.006, +0.047] & not shown, NI \\
+Zero-shot: symmetrized $-$ single & & \HardCons{} & +0.296 & \multicolumn{3}{c}{[+0.243, +0.351] (single run)} & shown higher \\
+ & & WF1 & +0.092 & \multicolumn{3}{c}{[+0.056, +0.129] (single run)} & shown higher \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{4. Without the reversed negatives}} \\
+$\lambda = 0$ no rev.\ neg.\ $-$ $\lambda = 0$ & sing. & \NO{} F1 & \resms{$-$0.078}{0.010} & [$-$0.128, $-$0.007] & [$-$0.153, $-$0.016] & [$-$0.153, $-$0.021] & shown lower \\
+ & sym. & \NO{} F1 & \resms{$-$0.050}{0.018} & [$-$0.120, +0.009] & [$-$0.133, $-$0.002] & [$-$0.092, +0.033] & not shown \\
+$\lambda = 2$ no rev.\ neg.\ $-$ $\lambda = 2$ & sing. & \NO{} F1 & \resms{$-$0.068}{0.026} & [$-$0.139, $-$0.003] & [$-$0.108, +0.019] & [$-$0.160, $-$0.033] & not shown \\
+ & sym. & \NO{} F1 & \resms{$-$0.060}{0.023} & [$-$0.101, +0.023] & [$-$0.154, $-$0.017] & [$-$0.123, $-$0.001] & not shown \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{5. Label words against letters}} \\
+Zero-shot: words $-$ letters & sing. & WF1 & $-$0.032 & \multicolumn{3}{c}{[$-$0.066, +0.002] (single run)} & not shown \\
+ & sym. & WF1 & $-$0.106 & \multicolumn{3}{c}{[$-$0.153, $-$0.059] (single run)} & shown lower \\
+$\lambda = 2$: words $-$ letters & sing. & WF1 & \resms{+0.014}{0.009} & [$-$0.015, +0.022] & [$-$0.006, +0.037] & [+0.001, +0.042] & not shown, NI \\
+ & sym. & WF1 & \resms{+0.015}{0.003} & [$-$0.002, +0.036] & [$-$0.005, +0.038] & [$-$0.013, +0.036] & not shown, NI \\
+Interaction: zero-shot gap $-$ $\lambda = 2$ gap & sing. & WF1 & \resms{$-$0.046}{0.009} & [$-$0.074, +0.004] & [$-$0.089, $-$0.007] & [$-$0.094, $-$0.017] & not shown \\
+ & sym. & WF1 & \resms{$-$0.120}{0.003} & [$-$0.173, $-$0.072] & [$-$0.174, $-$0.072] & [$-$0.172, $-$0.063] & shown lower \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{6. Model size: (1.5B $\lambda = 2$ $-$ 1.5B $\lambda = 0$) $-$ (0.5B $\lambda = 2$ $-$ 0.5B $\lambda = 0$)}} \\
+Interaction & sing. & \HardCons{} & \resms{+0.004}{0.013} & [$-$0.022, +0.058] & [$-$0.036, +0.037] & [$-$0.052, +0.037] & not shown \\
+ & sing. & WF1 & \resms{+0.002}{0.004} & [$-$0.021, +0.030] & [$-$0.025, +0.020] & [$-$0.023, +0.029] & not shown \\
+ & sym. & \HardCons{} & \resms{+0.000}{0.004} & [$-$0.036, +0.037] & [$-$0.029, +0.022] & [$-$0.025, +0.033] & not shown \\
+ & sym. & WF1 & \resms{+0.007}{0.010} & [$-$0.028, +0.035] & [$-$0.025, +0.023] & [$-$0.011, +0.047] & not shown \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{7. Symmetrized decoding on the encoder}} \\
+DeBERTa: twin-only $-$ single & & \HardCons{} & \resms{+0.023}{0.009} & [+0.007, +0.040] & [+0.003, +0.030] & [+0.014, +0.056] & shown higher \\
+ & & WF1 & \resms{$-$0.003}{0.003} & [$-$0.015, +0.007] & [$-$0.015, +0.004] & [$-$0.011, +0.013] & not shown, equivalent \\
+\bottomrule
+\end{tabular}
+\caption{Ablations on their deciding metrics, development set, with the 95\% bootstrap interval of each seed. Dec.: decoding, single pass (sing.) or symmetrized (sym.). NI: non-inferior at the 0.02 margin (every lower bound above $-0.02$); equivalent: every interval inside $(-0.02, 0.02)$. Interaction rows use one bootstrap per seed that resamples the same source pairs for all four prediction sets; they have no McNemar test. Source: \texttt{experiments/\allowbreak{}2026-11-30-results-track1/\allowbreak{}tables/\allowbreak{}ablations.csv}.}
+\label{tab:ablations}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{error-f5-error-rates.pdf}
+\caption{Error rates by eligible gold instances and data factors, mean and sample standard deviation over three seeds. The token-based factor groups overlap. LoRA results use symmetrized decoding.}
+\label{fig:error-rates}
+\end{figure*}

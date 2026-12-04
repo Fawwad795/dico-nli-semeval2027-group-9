@@ -1,0 +1,41 @@
+instance_id,pair_id,text1,text2,gold_label,claude_judgment,claude_reason
+dico_phrasis_0001136__en-en__original,dico_phrasis_0001136,along a city path,on the street,EQUIVALENCE,arguable,"a path is not a street, and along differs from on"
+dico_phrasis_0001300__en-en__original,dico_phrasis_0001300,laying,is lying,EQUIVALENCE,arguable,"to lay and to lie are different verbs, though often used alike; the auxiliary also differs"
+dico_phrasis_0000950__en-en__original,dico_phrasis_0000950,to announce,to set out,EQUIVALENCE,arguable,to set out covers more than announcing
+dico_phrasis_0000982__en-en__original,dico_phrasis_0000982,in Belgian coach crash,in Belgian bus crash,EQUIVALENCE,clearly right,a coach is a bus
+dico_phrasis_0000817__en-en__flipped,dico_phrasis_0000817,on rocks next to water,on a rocky seashore,EQUIVALENCE,arguable,water next to rocks need not be the sea
+dico_phrasis_0000982__en-en__flipped,dico_phrasis_0000982,in Belgian bus crash,in Belgian coach crash,EQUIVALENCE,clearly right,a coach is a bus
+dico_phrasis_0003200__en-en__original,dico_phrasis_0003200,in a top hat,with a top hat,NEGATIVE_OTHER,arguable,"wearing a top hat implies having one, so a forward relation is defensible"
+dico_phrasis_0000811__en-en__flipped,dico_phrasis_0000811,on a beach,at a shoreline,EQUIVALENCE,arguable,a beach is one kind of shoreline; forward is defensible
+dico_phrasis_0000499__en-en__original,dico_phrasis_0000499,inside and black and white furry enclosure,"inside a cow-schemed , fur-covered dome",BACKWARD_ENTAILMENT,clearly right,a cow-schemed fur-covered dome is a black and white furry enclosure
+dico_phrasis_0000979__en-en__original,dico_phrasis_0000979,to pro-Morsi protests,after pro-Morsi protest,EQUIVALENCE,likely wrong,to and after give different relations to the protest
+dico_phrasis_0002244__en-en__original,dico_phrasis_0002244,two people,2,NEGATIVE_OTHER,arguable,the bare numeral could be read as following from two people
+dico_phrasis_0003051__en-en__original,dico_phrasis_0003051,in a fenced area,in a gated yard,NEGATIVE_OTHER,arguable,a gated yard is plausibly a fenced area
+dico_phrasis_0000198__en-en__original,dico_phrasis_0000198,a candy bar,a chocolate bar,BACKWARD_ENTAILMENT,clearly right,a chocolate bar is a candy bar
+dico_phrasis_0002844__en-en__original,dico_phrasis_0002844,Northwest China,in China,NEGATIVE_OTHER,arguable,Northwest China is in China; only the preposition is missing
+dico_phrasis_0000499__en-en__flipped,dico_phrasis_0000499,"inside a cow-schemed , fur-covered dome",inside and black and white furry enclosure,FORWARD_ENTAILMENT,clearly right,a cow-schemed fur-covered dome is a black and white furry enclosure
+dico_phrasis_0002487__en-en__original,dico_phrasis_0002487,Southern Italy Coach Crash,in Italy coach crash,NEGATIVE_OTHER,arguable,a crash in Southern Italy is a crash in Italy; forward is defensible
+dico_phrasis_0001841__en-en__original,dico_phrasis_0001841,Several people,People,FORWARD_ENTAILMENT,clearly right,several people are people
+dico_phrasis_0001456__en-en__flipped,dico_phrasis_0001456,is playing,is skijoring,BACKWARD_ENTAILMENT,arguable,skijoring is a sport; whether doing it is playing is loose
+dico_phrasis_0000198__en-en__flipped,dico_phrasis_0000198,a chocolate bar,a candy bar,FORWARD_ENTAILMENT,clearly right,a chocolate bar is a candy bar
+dico_phrasis_0000811__en-en__original,dico_phrasis_0000811,at a shoreline,on a beach,EQUIVALENCE,arguable,a beach is one kind of shoreline; backward is defensible
+dico_phrasis_0002898__en-en__original,dico_phrasis_0002898,may be trapped,trapped,NEGATIVE_OTHER,arguable,trapped implies may be trapped; backward is defensible
+dico_phrasis_0000452__en-en__original,dico_phrasis_0000452,A brownish and white dog,A small orange and white dog,BACKWARD_ENTAILMENT,arguable,orange and brownish are close but not the same colour
+dico_phrasis_0002406__en-en__original,dico_phrasis_0002406,in Canada Oil Train Explosion,in Canada train crash,NEGATIVE_OTHER,clearly right,"an explosion is not a crash, and neither phrase follows from the other"
+dico_phrasis_0002900__en-en__original,dico_phrasis_0002900,Australian senator,Australian lawmaker,NEGATIVE_OTHER,likely wrong,"a senator is a lawmaker, so forward entailment holds"
+dico_phrasis_0002959__en-en__original,dico_phrasis_0002959,at Tian ` anmen,At Tiananmen Square,NEGATIVE_OTHER,likely wrong,both name the same place
+dico_phrasis_0002842__en-en__original,dico_phrasis_0002842,for Massive Cyclone,for cyclone Phailin,NEGATIVE_OTHER,clearly right,"a massive cyclone need not be Phailin, and the reverse is not stated"
+dico_phrasis_0002712__en-en__original,dico_phrasis_0002712,Israeli forces,security forces,NEGATIVE_OTHER,arguable,Israeli forces are plausibly security forces
+dico_phrasis_0002616__en-en__original,dico_phrasis_0002616,onto another,to another,NEGATIVE_OTHER,arguable,onto implies to in most uses
+dico_phrasis_0002314__en-en__original,dico_phrasis_0002314,with a dining room,with large sofas and a dining table,NEGATIVE_OTHER,clearly right,a dining room and a dining table with sofas describe different things
+dico_phrasis_0000950__en-en__flipped,dico_phrasis_0000950,to set out,to announce,EQUIVALENCE,arguable,to set out covers more than announcing
+dico_phrasis_0000808__en-en__flipped,dico_phrasis_0000808,A beagle,the dog of the beagle breed,EQUIVALENCE,clearly right,"same breed, same animal"
+dico_phrasis_0001103__en-en__original,dico_phrasis_0001103,A orange and white cat,A ginger and white cat,EQUIVALENCE,clearly right,ginger is orange for a cat
+dico_phrasis_0001174__en-en__original,dico_phrasis_0001174,of used wooden building materials,of wooden debris,EQUIVALENCE,arguable,used building materials are not necessarily debris
+dico_phrasis_0001300__en-en__flipped,dico_phrasis_0001300,is lying,laying,EQUIVALENCE,arguable,"to lay and to lie are different verbs, though often used alike; the auxiliary also differs"
+dico_phrasis_0002242__en-en__original,dico_phrasis_0002242,Opens,begins operation,NEGATIVE_OTHER,likely wrong,opening is beginning operation
+dico_phrasis_0002933__en-en__original,dico_phrasis_0002933,Nigeria lawmaker,Nigerian MP,NEGATIVE_OTHER,likely wrong,a Nigerian MP is a Nigerian lawmaker
+dico_phrasis_0002527__en-en__original,dico_phrasis_0002527,rabbi and Israeli kingmaker,kingmaker of Israeli politics,NEGATIVE_OTHER,arguable,the first phrase adds rabbi; forward is defensible
+dico_phrasis_0000948__en-en__flipped,dico_phrasis_0000948,over police crackdown,over police violence,EQUIVALENCE,arguable,a crackdown is not always violence
+dico_phrasis_0000497__en-en__original,dico_phrasis_0000497,from the airport,of some runway,BACKWARD_ENTAILMENT,arguable,"a runway is part of an airport, but from and of differ"
+dico_phrasis_0002597__en-en__original,dico_phrasis_0002597,on a red play structure,on a red jungle gym,NEGATIVE_OTHER,likely wrong,"a jungle gym is a play structure, so backward entailment holds"

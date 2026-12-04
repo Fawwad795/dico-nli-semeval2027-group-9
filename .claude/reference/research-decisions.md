@@ -51,6 +51,14 @@ Decided from the Assignment 1 runs; the full plan and the fixed-decisions table 
 - **Dependency.** `peft` 0.21.3 (brings `accelerate` 1.15.0), approved 2026-11-14.
 - **First recorded result.** Zero-shot, the 0.5B model answers EQUIVALENCE for 644 of 660 dev instances: weighted F1 0.112, SoftCons 0.957, HardCons 0.310 (`experiments/2026-11-14-decoder-preliminary-track1/`). A decoder without training reproduces the always-EQUIVALENCE baseline.
 
+## 2026-12-04: Assignment 3 final runs, lambda 2, and what they showed
+
+- **Runs.** 32 Modal jobs in two waves on 26 November 2026, one L4 each, one `source_sha256` for both (`experiments/2026-11-25-decoder-final-track1/`). Seeds 13, 42, 1234. Seed 13 at lambda 0 and 1 reproduces the preliminary run exactly.
+- **Lambda 2**, chosen by highest mean validation weighted F1 over the grid {0.25, 0.5, 1, 2}, committed before any dev file was fetched. It is the grid's upper edge and weakly determined (validation means within 0.008).
+- **Results under the pre-registered rule** (`experiments/2026-11-30-results-track1/`): H4 and H5 supported; H6 contradicted (the consistency loss is not shown to raise single-pass SoftCons); H7 not supported (symmetrized decoding raises HardCons, +0.071 ± 0.012, weighted F1 not shown). Proposed system 0.839 / 0.913 / 0.870 against DeBERTa 0.807 / 0.877 / 0.810; the lead is not shown (one seed's interval includes zero).
+- **Not run, by decision:** class weighting (D10), Spanish and Basque (D6). **Late:** the error-category word lists were written after the final predictions (D11).
+- **Reason for the framing.** The paper's headline is the decoding step, not the loss, because that is what the runs separate.
+
 ## Open, to decide with Assignment 1
 - The ML baseline's feature set and the DL baseline's exact config (model, seed policy, epochs), with three seeds if compute allows.
 - Which decoder LLM(s) for the method: open-weight, small enough for an A10 or A100 LoRA run.

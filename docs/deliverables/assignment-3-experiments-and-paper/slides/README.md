@@ -6,7 +6,7 @@ Build: `uv run --group slides python .claude/skills/presentation-creator-validat
 
 ## Validation, and why each remaining major issue stays
 
-No critical issue. The independent visual review (a fresh agent) covers this build. PowerPoint render-back was **not verified**: it needs Windows with PowerPoint.
+No critical issue. The independent visual review (a fresh agent) covers this build. PowerPoint render-back was verified on 4 December 2026 on Windows with PowerPoint 16: the skill's `inspect-pptx` opened the committed PPTX in PowerPoint and exported all 18 slides, with no critical, major or minor finding, and the exported slides were looked at on a contact sheet.
 
 - **Slide 1, title wraps to two lines.** The design system allows two lines on the title slide.
 - **Slides 10, 12, 13, glyph fallback.** The design system's `VerdictTag` draws ○ and ▲, which Nunito does not contain. Component files were not overridden. To report to Fawwad.
