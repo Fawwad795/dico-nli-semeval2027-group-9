@@ -1,0 +1,406 @@
+slice_family,slice,instances,source_pairs,reversible_pairs,note,kind,system,metric,value,per_seed
+length_bucket,long,139,81,58,,score,deberta-v3-base (single),weighted_f1,0.751 ± 0.014,
+length_bucket,long,139,81,58,,score,deberta-v3-base (single),soft_cons,0.799 ± 0.010,
+length_bucket,long,139,81,58,,score,deberta-v3-base (single),hard_cons,0.730 ± 0.020,
+length_bucket,long,139,81,58,,score,deberta-v3-base (single),macro_f1,0.728 ± 0.014,
+length_bucket,long,139,81,58,,score,deberta-v3-base (single),accuracy,0.741 ± 0.014,
+length_bucket,long,139,81,58,,score,deberta-v3-base (twin-only),weighted_f1,0.752 ± 0.024,
+length_bucket,long,139,81,58,,score,deberta-v3-base (twin-only),soft_cons,0.828 ± 0.034,
+length_bucket,long,139,81,58,,score,deberta-v3-base (twin-only),hard_cons,0.753 ± 0.040,
+length_bucket,long,139,81,58,,score,deberta-v3-base (twin-only),macro_f1,0.728 ± 0.024,
+length_bucket,long,139,81,58,,score,deberta-v3-base (twin-only),accuracy,0.741 ± 0.026,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-zero-shot (single),weighted_f1,0.292,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-zero-shot (single),soft_cons,0.172,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-zero-shot (single),hard_cons,0.121,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-zero-shot (single),macro_f1,0.292,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-zero-shot (single),accuracy,0.331,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda0 (single),weighted_f1,0.713 ± 0.018,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.655 ± 0.017,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda0 (single),hard_cons,0.615 ± 0.010,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda0 (single),macro_f1,0.695 ± 0.018,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda0 (single),accuracy,0.705 ± 0.019,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),weighted_f1,0.725 ± 0.022,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),soft_cons,0.845 ± 0.017,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),hard_cons,0.730 ± 0.026,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),macro_f1,0.706 ± 0.020,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),accuracy,0.717 ± 0.022,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.720 ± 0.032,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda2 (single),soft_cons,0.672 ± 0.017,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.632 ± 0.020,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda2 (single),macro_f1,0.700 ± 0.030,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda2 (single),accuracy,0.710 ± 0.030,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.740 ± 0.042,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),soft_cons,0.822 ± 0.010,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),hard_cons,0.741 ± 0.046,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),macro_f1,0.720 ± 0.039,
+length_bucket,long,139,81,58,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),accuracy,0.729 ± 0.041,
+length_bucket,long,139,81,58,,difference (ablation 1),qwen2.5-1.5b-lora-lambda0 (single) - qwen2.5-1.5b-zero-shot (single),weighted_f1,0.421 ± 0.018,"13: +0.436 [+0.326, +0.556]; 42: +0.401 [+0.290, +0.518]; 1234: +0.426 [+0.320, +0.541]"
+length_bucket,long,139,81,58,,difference (ablation 2),qwen2.5-1.5b-lora-lambda2 (single) - qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.017 ± 0.030,"13: -0.017 [-0.081, +0.037]; 42: +0.034 [+0.000, +0.086]; 1234: +0.034 [-0.049, +0.120]"
+length_bucket,long,139,81,58,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.109 ± 0.036,"13: +0.138 [+0.053, +0.233]; 42: +0.069 [+0.016, +0.140]; 1234: +0.121 [+0.045, +0.211]"
+length_bucket,long,139,81,58,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.020 ± 0.010,"13: +0.021 [-0.031, +0.074]; 42: +0.010 [-0.038, +0.056]; 1234: +0.030 [-0.014, +0.076]"
+length_bucket,long,139,81,58,,difference (ablation 4),qwen2.5-1.5b-lora-lambda2-norevneg (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),f1_NEGATIVE_OTHER,-0.000 ± 0.042,"13: +0.041 [-0.102, +0.182]; 42: +0.000 [-0.151, +0.142]; 1234: -0.042 [-0.166, +0.069]"
+length_bucket,long,139,81,58,,difference (ablation 5),qwen2.5-1.5b-lora-lambda2-words (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.023 ± 0.034,"13: -0.009 [-0.059, +0.036]; 42: +0.059 [-0.004, +0.129]; 1234: +0.018 [-0.040, +0.079]"
+length_bucket,long,139,81,58,,difference (ablation 6),qwen2.5-0.5b-lora-lambda2 (symmetrized) - qwen2.5-0.5b-lora-lambda0 (symmetrized),hard_cons,0.017 ± 0.017,"13: +0.017 [-0.037, +0.079]; 42: +0.000 [+0.000, +0.000]; 1234: +0.034 [-0.033, +0.107]"
+length_bucket,long,139,81,58,,difference (ablation 7),deberta-v3-base (twin-only) - deberta-v3-base (single),hard_cons,0.023 ± 0.020,"13: +0.034 [+0.000, +0.089]; 42: +0.000 [+0.000, +0.000]; 1234: +0.034 [+0.000, +0.088]"
+length_bucket,long,139,81,58,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),weighted_f1,-0.011 ± 0.033,"13: -0.012 [-0.099, +0.074]; 42: -0.043 [-0.161, +0.067]; 1234: +0.022 [-0.065, +0.106]"
+length_bucket,long,139,81,58,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),hard_cons,0.011 ± 0.026,"13: +0.017 [-0.083, +0.121]; 42: -0.017 [-0.154, +0.113]; 1234: +0.034 [-0.074, +0.138]"
+length_bucket,medium,215,129,86,,score,deberta-v3-base (single),weighted_f1,0.810 ± 0.020,
+length_bucket,medium,215,129,86,,score,deberta-v3-base (single),soft_cons,0.864 ± 0.007,
+length_bucket,medium,215,129,86,,score,deberta-v3-base (single),hard_cons,0.791 ± 0.012,
+length_bucket,medium,215,129,86,,score,deberta-v3-base (single),macro_f1,0.804 ± 0.021,
+length_bucket,medium,215,129,86,,score,deberta-v3-base (single),accuracy,0.809 ± 0.020,
+length_bucket,medium,215,129,86,,score,deberta-v3-base (twin-only),weighted_f1,0.809 ± 0.010,
+length_bucket,medium,215,129,86,,score,deberta-v3-base (twin-only),soft_cons,0.911 ± 0.007,
+length_bucket,medium,215,129,86,,score,deberta-v3-base (twin-only),hard_cons,0.822 ± 0.013,
+length_bucket,medium,215,129,86,,score,deberta-v3-base (twin-only),macro_f1,0.803 ± 0.011,
+length_bucket,medium,215,129,86,,score,deberta-v3-base (twin-only),accuracy,0.808 ± 0.011,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-zero-shot (single),weighted_f1,0.270,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-zero-shot (single),soft_cons,0.128,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-zero-shot (single),hard_cons,0.081,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-zero-shot (single),macro_f1,0.277,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-zero-shot (single),accuracy,0.284,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda0 (single),weighted_f1,0.820 ± 0.004,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.783 ± 0.024,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda0 (single),hard_cons,0.767 ± 0.031,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda0 (single),macro_f1,0.811 ± 0.004,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda0 (single),accuracy,0.819 ± 0.005,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),weighted_f1,0.852 ± 0.017,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),soft_cons,0.903 ± 0.018,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),hard_cons,0.868 ± 0.029,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),macro_f1,0.843 ± 0.017,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),accuracy,0.850 ± 0.019,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.816 ± 0.009,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda2 (single),soft_cons,0.791 ± 0.031,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.779 ± 0.040,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda2 (single),macro_f1,0.805 ± 0.007,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda2 (single),accuracy,0.814 ± 0.012,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.855 ± 0.013,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),soft_cons,0.907 ± 0.020,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),hard_cons,0.876 ± 0.024,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),macro_f1,0.845 ± 0.012,
+length_bucket,medium,215,129,86,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),accuracy,0.853 ± 0.014,
+length_bucket,medium,215,129,86,,difference (ablation 1),qwen2.5-1.5b-lora-lambda0 (single) - qwen2.5-1.5b-zero-shot (single),weighted_f1,0.550 ± 0.004,"13: +0.548 [+0.464, +0.632]; 42: +0.555 [+0.477, +0.630]; 1234: +0.548 [+0.464, +0.629]"
+length_bucket,medium,215,129,86,,difference (ablation 2),qwen2.5-1.5b-lora-lambda2 (single) - qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.008 ± 0.013,"13: +0.000 [-0.034, +0.034]; 42: +0.023 [-0.033, +0.080]; 1234: +0.000 [-0.067, +0.066]"
+length_bucket,medium,215,129,86,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.097 ± 0.018,"13: +0.116 [+0.053, +0.188]; 42: +0.081 [+0.026, +0.143]; 1234: +0.093 [+0.035, +0.158]"
+length_bucket,medium,215,129,86,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.039 ± 0.007,"13: +0.036 [+0.001, +0.072]; 42: +0.033 [-0.000, +0.070]; 1234: +0.047 [+0.013, +0.084]"
+length_bucket,medium,215,129,86,,difference (ablation 4),qwen2.5-1.5b-lora-lambda2-norevneg (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),f1_NEGATIVE_OTHER,-0.071 ± 0.037,"13: -0.089 [-0.187, -0.002]; 42: -0.096 [-0.201, -0.004]; 1234: -0.029 [-0.117, +0.053]"
+length_bucket,medium,215,129,86,,difference (ablation 5),qwen2.5-1.5b-lora-lambda2-words (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.006 ± 0.010,"13: +0.018 [-0.011, +0.050]; 42: -0.001 [-0.040, +0.037]; 1234: +0.000 [-0.042, +0.041]"
+length_bucket,medium,215,129,86,,difference (ablation 6),qwen2.5-0.5b-lora-lambda2 (symmetrized) - qwen2.5-0.5b-lora-lambda0 (symmetrized),hard_cons,0.000 ± 0.020,"13: +0.012 [-0.049, +0.072]; 42: +0.012 [-0.037, +0.062]; 1234: -0.023 [-0.060, +0.000]"
+length_bucket,medium,215,129,86,,difference (ablation 7),deberta-v3-base (twin-only) - deberta-v3-base (single),hard_cons,0.031 ± 0.018,"13: +0.012 [+0.000, +0.038]; 42: +0.035 [+0.000, +0.078]; 1234: +0.047 [+0.011, +0.095]"
+length_bucket,medium,215,129,86,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),weighted_f1,0.045 ± 0.032,"13: +0.008 [-0.054, +0.072]; 42: +0.059 [-0.002, +0.119]; 1234: +0.067 [+0.008, +0.126]"
+length_bucket,medium,215,129,86,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),hard_cons,0.085 ± 0.034,"13: +0.047 [-0.033, +0.126]; 42: +0.105 [+0.025, +0.186]; 1234: +0.105 [+0.035, +0.179]"
+length_bucket,short,306,173,133,,score,deberta-v3-base (single),weighted_f1,0.828 ± 0.016,
+length_bucket,short,306,173,133,,score,deberta-v3-base (single),soft_cons,0.920 ± 0.023,
+length_bucket,short,306,173,133,,score,deberta-v3-base (single),hard_cons,0.857 ± 0.026,
+length_bucket,short,306,173,133,,score,deberta-v3-base (single),macro_f1,0.786 ± 0.015,
+length_bucket,short,306,173,133,,score,deberta-v3-base (single),accuracy,0.832 ± 0.015,
+length_bucket,short,306,173,133,,score,deberta-v3-base (twin-only),weighted_f1,0.822 ± 0.022,
+length_bucket,short,306,173,133,,score,deberta-v3-base (twin-only),soft_cons,0.962 ± 0.008,
+length_bucket,short,306,173,133,,score,deberta-v3-base (twin-only),hard_cons,0.875 ± 0.023,
+length_bucket,short,306,173,133,,score,deberta-v3-base (twin-only),macro_f1,0.781 ± 0.019,
+length_bucket,short,306,173,133,,score,deberta-v3-base (twin-only),accuracy,0.827 ± 0.020,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-zero-shot (single),weighted_f1,0.252,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-zero-shot (single),soft_cons,0.143,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-zero-shot (single),hard_cons,0.075,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-zero-shot (single),macro_f1,0.265,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-zero-shot (single),accuracy,0.271,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda0 (single),weighted_f1,0.860 ± 0.013,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.880 ± 0.008,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda0 (single),hard_cons,0.862 ± 0.011,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda0 (single),macro_f1,0.821 ± 0.013,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda0 (single),accuracy,0.863 ± 0.011,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),weighted_f1,0.873 ± 0.010,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),soft_cons,0.957 ± 0.011,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),hard_cons,0.925 ± 0.008,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),macro_f1,0.834 ± 0.011,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),accuracy,0.877 ± 0.008,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.876 ± 0.006,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda2 (single),soft_cons,0.900 ± 0.004,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.885 ± 0.004,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda2 (single),macro_f1,0.839 ± 0.009,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda2 (single),accuracy,0.878 ± 0.005,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.873 ± 0.006,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),soft_cons,0.957 ± 0.011,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),hard_cons,0.922 ± 0.004,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),macro_f1,0.834 ± 0.011,
+length_bucket,short,306,173,133,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),accuracy,0.876 ± 0.007,
+length_bucket,short,306,173,133,,difference (ablation 1),qwen2.5-1.5b-lora-lambda0 (single) - qwen2.5-1.5b-zero-shot (single),weighted_f1,0.609 ± 0.013,"13: +0.616 [+0.548, +0.679]; 42: +0.617 [+0.551, +0.681]; 1234: +0.594 [+0.521, +0.665]"
+length_bucket,short,306,173,133,,difference (ablation 2),qwen2.5-1.5b-lora-lambda2 (single) - qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.020 ± 0.004,"13: +0.015 [-0.015, +0.046]; 42: +0.023 [-0.008, +0.058]; 1234: +0.023 [-0.022, +0.067]"
+length_bucket,short,306,173,133,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.038 ± 0.008,"13: +0.030 [+0.007, +0.062]; 42: +0.038 [+0.008, +0.075]; 1234: +0.045 [+0.015, +0.084]"
+length_bucket,short,306,173,133,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,-0.003 ± 0.010,"13: -0.015 [-0.038, +0.007]; 42: +0.003 [-0.021, +0.027]; 1234: +0.003 [-0.023, +0.028]"
+length_bucket,short,306,173,133,,difference (ablation 4),qwen2.5-1.5b-lora-lambda2-norevneg (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),f1_NEGATIVE_OTHER,-0.101 ± 0.059,"13: -0.033 [-0.136, +0.058]; 42: -0.143 [-0.275, -0.027]; 1234: -0.127 [-0.246, -0.025]"
+length_bucket,short,306,173,133,,difference (ablation 5),qwen2.5-1.5b-lora-lambda2-words (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.017 ± 0.008,"13: +0.026 [-0.000, +0.056]; 42: +0.010 [-0.010, +0.033]; 1234: +0.014 [-0.019, +0.049]"
+length_bucket,short,306,173,133,,difference (ablation 6),qwen2.5-0.5b-lora-lambda2 (symmetrized) - qwen2.5-0.5b-lora-lambda0 (symmetrized),hard_cons,0.000 ± 0.013,"13: -0.008 [-0.047, +0.031]; 42: -0.008 [-0.041, +0.024]; 1234: +0.015 [-0.014, +0.046]"
+length_bucket,short,306,173,133,,difference (ablation 7),deberta-v3-base (twin-only) - deberta-v3-base (single),hard_cons,0.018 ± 0.009,"13: +0.023 [+0.000, +0.051]; 42: +0.008 [+0.000, +0.023]; 1234: +0.023 [+0.000, +0.051]"
+length_bucket,short,306,173,133,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),weighted_f1,0.045 ± 0.022,"13: +0.024 [-0.022, +0.070]; 42: +0.044 [-0.003, +0.093]; 1234: +0.067 [+0.014, +0.122]"
+length_bucket,short,306,173,133,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),hard_cons,0.065 ± 0.028,"13: +0.045 [-0.015, +0.104]; 42: +0.053 [+0.000, +0.106]; 1234: +0.098 [+0.037, +0.162]"
+phrase_overlap,both,67,41,26,,score,deberta-v3-base (single),weighted_f1,0.939 ± 0.030,
+phrase_overlap,both,67,41,26,,score,deberta-v3-base (single),soft_cons,0.987 ± 0.022,
+phrase_overlap,both,67,41,26,,score,deberta-v3-base (single),hard_cons,0.974 ± 0.044,
+phrase_overlap,both,67,41,26,,score,deberta-v3-base (single),macro_f1,0.929 ± 0.035,
+phrase_overlap,both,67,41,26,,score,deberta-v3-base (single),accuracy,0.940 ± 0.030,
+phrase_overlap,both,67,41,26,,score,deberta-v3-base (twin-only),weighted_f1,0.944 ± 0.024,
+phrase_overlap,both,67,41,26,,score,deberta-v3-base (twin-only),soft_cons,1.000 ± 0.000,
+phrase_overlap,both,67,41,26,,score,deberta-v3-base (twin-only),hard_cons,0.987 ± 0.022,
+phrase_overlap,both,67,41,26,,score,deberta-v3-base (twin-only),macro_f1,0.934 ± 0.028,
+phrase_overlap,both,67,41,26,,score,deberta-v3-base (twin-only),accuracy,0.945 ± 0.023,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-zero-shot (single),weighted_f1,0.241,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-zero-shot (single),soft_cons,0.115,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-zero-shot (single),hard_cons,0.000,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-zero-shot (single),macro_f1,0.247,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-zero-shot (single),accuracy,0.254,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda0 (single),weighted_f1,0.924 ± 0.001,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.949 ± 0.022,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda0 (single),hard_cons,0.949 ± 0.022,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda0 (single),macro_f1,0.922 ± 0.001,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda0 (single),accuracy,0.925 ± 0.000,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),weighted_f1,0.944 ± 0.017,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),soft_cons,0.987 ± 0.022,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),hard_cons,0.987 ± 0.022,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),macro_f1,0.946 ± 0.016,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),accuracy,0.945 ± 0.017,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.934 ± 0.008,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda2 (single),soft_cons,0.974 ± 0.022,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.974 ± 0.022,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda2 (single),macro_f1,0.932 ± 0.010,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda2 (single),accuracy,0.935 ± 0.009,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.939 ± 0.015,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),soft_cons,0.987 ± 0.022,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),hard_cons,0.987 ± 0.022,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),macro_f1,0.939 ± 0.015,
+phrase_overlap,both,67,41,26,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),accuracy,0.940 ± 0.015,
+phrase_overlap,both,67,41,26,,difference (ablation 1),qwen2.5-1.5b-lora-lambda0 (single) - qwen2.5-1.5b-zero-shot (single),weighted_f1,0.683 ± 0.001,"13: +0.684 [+0.549, +0.801]; 42: +0.683 [+0.555, +0.796]; 1234: +0.682 [+0.552, +0.794]"
+phrase_overlap,both,67,41,26,,difference (ablation 2),qwen2.5-1.5b-lora-lambda2 (single) - qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.026 ± 0.022,"13: +0.000 [+0.000, +0.000]; 42: +0.038 [+0.000, +0.125]; 1234: +0.038 [+0.000, +0.129]"
+phrase_overlap,both,67,41,26,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.013 ± 0.022,"13: +0.000 [+0.000, +0.000]; 42: +0.038 [+0.000, +0.129]; 1234: +0.000 [+0.000, +0.000]"
+phrase_overlap,both,67,41,26,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.005 ± 0.009,"13: -0.000 [-0.003, +0.000]; 42: +0.015 [+0.000, +0.046]; 1234: +0.000 [+0.000, +0.000]"
+phrase_overlap,both,67,41,26,,difference (ablation 4),qwen2.5-1.5b-lora-lambda2-norevneg (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),f1_NEGATIVE_OTHER,-0.055 ± 0.064,"13: +0.019 [-0.126, +0.173]; 42: -0.089 [-0.246, +0.000]; 1234: -0.096 [-0.267, +0.000]"
+phrase_overlap,both,67,41,26,,difference (ablation 5),qwen2.5-1.5b-lora-lambda2-words (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.015 ± 0.015,"13: +0.029 [+0.000, +0.090]; 42: +0.000 [+0.000, +0.003]; 1234: +0.016 [+0.000, +0.054]"
+phrase_overlap,both,67,41,26,,difference (ablation 6),qwen2.5-0.5b-lora-lambda2 (symmetrized) - qwen2.5-0.5b-lora-lambda0 (symmetrized),hard_cons,0.013 ± 0.022,"13: +0.000 [+0.000, +0.000]; 42: +0.000 [+0.000, +0.000]; 1234: +0.038 [+0.000, +0.129]"
+phrase_overlap,both,67,41,26,,difference (ablation 7),deberta-v3-base (twin-only) - deberta-v3-base (single),hard_cons,0.013 ± 0.022,"13: +0.000 [+0.000, +0.000]; 42: +0.000 [+0.000, +0.000]; 1234: +0.038 [+0.000, +0.129]"
+phrase_overlap,both,67,41,26,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),weighted_f1,-0.000 ± 0.039,"13: -0.045 [-0.115, +0.000]; 42: +0.016 [-0.037, +0.075]; 1234: +0.028 [-0.053, +0.125]"
+phrase_overlap,both,67,41,26,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),hard_cons,0.013 ± 0.059,"13: -0.038 [-0.129, +0.000]; 42: +0.000 [+0.000, +0.000]; 1234: +0.077 [+0.000, +0.192]"
+phrase_overlap,neither,387,228,159,,score,deberta-v3-base (single),weighted_f1,0.747 ± 0.009,
+phrase_overlap,neither,387,228,159,,score,deberta-v3-base (single),soft_cons,0.830 ± 0.006,
+phrase_overlap,neither,387,228,159,,score,deberta-v3-base (single),hard_cons,0.742 ± 0.000,
+phrase_overlap,neither,387,228,159,,score,deberta-v3-base (single),macro_f1,0.732 ± 0.012,
+phrase_overlap,neither,387,228,159,,score,deberta-v3-base (single),accuracy,0.744 ± 0.009,
+phrase_overlap,neither,387,228,159,,score,deberta-v3-base (twin-only),weighted_f1,0.747 ± 0.007,
+phrase_overlap,neither,387,228,159,,score,deberta-v3-base (twin-only),soft_cons,0.881 ± 0.011,
+phrase_overlap,neither,387,228,159,,score,deberta-v3-base (twin-only),hard_cons,0.776 ± 0.010,
+phrase_overlap,neither,387,228,159,,score,deberta-v3-base (twin-only),macro_f1,0.732 ± 0.010,
+phrase_overlap,neither,387,228,159,,score,deberta-v3-base (twin-only),accuracy,0.743 ± 0.008,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-zero-shot (single),weighted_f1,0.273,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-zero-shot (single),soft_cons,0.201,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-zero-shot (single),hard_cons,0.126,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-zero-shot (single),macro_f1,0.269,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-zero-shot (single),accuracy,0.289,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda0 (single),weighted_f1,0.767 ± 0.010,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.727 ± 0.004,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda0 (single),hard_cons,0.702 ± 0.013,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda0 (single),macro_f1,0.751 ± 0.010,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda0 (single),accuracy,0.764 ± 0.009,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),weighted_f1,0.785 ± 0.005,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),soft_cons,0.887 ± 0.017,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),hard_cons,0.820 ± 0.004,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),macro_f1,0.768 ± 0.008,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),accuracy,0.782 ± 0.006,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.774 ± 0.011,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda2 (single),soft_cons,0.748 ± 0.017,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.727 ± 0.020,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda2 (single),macro_f1,0.756 ± 0.012,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda2 (single),accuracy,0.771 ± 0.011,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.789 ± 0.017,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),soft_cons,0.881 ± 0.011,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),hard_cons,0.824 ± 0.013,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),macro_f1,0.772 ± 0.019,
+phrase_overlap,neither,387,228,159,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),accuracy,0.786 ± 0.017,
+phrase_overlap,neither,387,228,159,,difference (ablation 1),qwen2.5-1.5b-lora-lambda0 (single) - qwen2.5-1.5b-zero-shot (single),weighted_f1,0.494 ± 0.010,"13: +0.504 [+0.438, +0.568]; 42: +0.496 [+0.433, +0.560]; 1234: +0.483 [+0.415, +0.550]"
+phrase_overlap,neither,387,228,159,,difference (ablation 2),qwen2.5-1.5b-lora-lambda2 (single) - qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.021 ± 0.018,"13: +0.000 [-0.035, +0.034]; 42: +0.031 [-0.000, +0.068]; 1234: +0.031 [-0.019, +0.083]"
+phrase_overlap,neither,387,228,159,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.096 ± 0.025,"13: +0.119 [+0.072, +0.172]; 42: +0.069 [+0.032, +0.111]; 1234: +0.101 [+0.056, +0.149]"
+phrase_overlap,neither,387,228,159,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.015 ± 0.005,"13: +0.013 [-0.017, +0.041]; 42: +0.010 [-0.016, +0.038]; 1234: +0.021 [-0.009, +0.049]"
+phrase_overlap,neither,387,228,159,,difference (ablation 4),qwen2.5-1.5b-lora-lambda2-norevneg (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),f1_NEGATIVE_OTHER,-0.058 ± 0.020,"13: -0.038 [-0.122, +0.041]; 42: -0.079 [-0.172, +0.007]; 1234: -0.056 [-0.135, +0.024]"
+phrase_overlap,neither,387,228,159,,difference (ablation 5),qwen2.5-1.5b-lora-lambda2-words (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.026 ± 0.008,"13: +0.026 [-0.001, +0.055]; 42: +0.034 [+0.005, +0.066]; 1234: +0.018 [-0.021, +0.058]"
+phrase_overlap,neither,387,228,159,,difference (ablation 6),qwen2.5-0.5b-lora-lambda2 (symmetrized) - qwen2.5-0.5b-lora-lambda0 (symmetrized),hard_cons,-0.006 ± 0.006,"13: -0.013 [-0.058, +0.033]; 42: +0.000 [-0.031, +0.031]; 1234: -0.006 [-0.040, +0.026]"
+phrase_overlap,neither,387,228,159,,difference (ablation 7),deberta-v3-base (twin-only) - deberta-v3-base (single),hard_cons,0.034 ± 0.010,"13: +0.031 [+0.006, +0.061]; 42: +0.025 [+0.006, +0.052]; 1234: +0.044 [+0.014, +0.078]"
+phrase_overlap,neither,387,228,159,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),weighted_f1,0.042 ± 0.018,"13: +0.029 [-0.024, +0.082]; 42: +0.033 [-0.024, +0.090]; 1234: +0.062 [+0.009, +0.114]"
+phrase_overlap,neither,387,228,159,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),hard_cons,0.082 ± 0.013,"13: +0.082 [+0.013, +0.150]; 42: +0.069 [-0.000, +0.142]; 1234: +0.094 [+0.026, +0.162]"
+phrase_overlap,one,206,114,92,,score,deberta-v3-base (single),weighted_f1,0.876 ± 0.025,
+phrase_overlap,one,206,114,92,,score,deberta-v3-base (single),soft_cons,0.928 ± 0.013,
+phrase_overlap,one,206,114,92,,score,deberta-v3-base (single),hard_cons,0.880 ± 0.029,
+phrase_overlap,one,206,114,92,,score,deberta-v3-base (single),macro_f1,0.838 ± 0.024,
+phrase_overlap,one,206,114,92,,score,deberta-v3-base (single),accuracy,0.877 ± 0.023,
+phrase_overlap,one,206,114,92,,score,deberta-v3-base (twin-only),weighted_f1,0.866 ± 0.029,
+phrase_overlap,one,206,114,92,,score,deberta-v3-base (twin-only),soft_cons,0.960 ± 0.006,
+phrase_overlap,one,206,114,92,,score,deberta-v3-base (twin-only),hard_cons,0.888 ± 0.031,
+phrase_overlap,one,206,114,92,,score,deberta-v3-base (twin-only),macro_f1,0.828 ± 0.026,
+phrase_overlap,one,206,114,92,,score,deberta-v3-base (twin-only),accuracy,0.867 ± 0.027,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-zero-shot (single),weighted_f1,0.263,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-zero-shot (single),soft_cons,0.054,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-zero-shot (single),hard_cons,0.043,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-zero-shot (single),macro_f1,0.286,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-zero-shot (single),accuracy,0.296,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda0 (single),weighted_f1,0.877 ± 0.001,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.891 ± 0.019,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda0 (single),hard_cons,0.870 ± 0.019,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda0 (single),macro_f1,0.832 ± 0.005,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda0 (single),accuracy,0.875 ± 0.003,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),weighted_f1,0.898 ± 0.006,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),soft_cons,0.949 ± 0.013,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),hard_cons,0.913 ± 0.011,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),macro_f1,0.861 ± 0.012,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),accuracy,0.896 ± 0.006,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.882 ± 0.009,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda2 (single),soft_cons,0.895 ± 0.006,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.873 ± 0.006,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda2 (single),macro_f1,0.837 ± 0.017,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda2 (single),accuracy,0.880 ± 0.007,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.903 ± 0.009,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),soft_cons,0.949 ± 0.013,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),hard_cons,0.917 ± 0.017,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),macro_f1,0.868 ± 0.007,
+phrase_overlap,one,206,114,92,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),accuracy,0.901 ± 0.010,
+phrase_overlap,one,206,114,92,,difference (ablation 1),qwen2.5-1.5b-lora-lambda0 (single) - qwen2.5-1.5b-zero-shot (single),weighted_f1,0.614 ± 0.001,"13: +0.615 [+0.535, +0.690]; 42: +0.613 [+0.533, +0.687]; 1234: +0.614 [+0.536, +0.688]"
+phrase_overlap,one,206,114,92,,difference (ablation 2),qwen2.5-1.5b-lora-lambda2 (single) - qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.004 ± 0.013,"13: +0.011 [+0.000, +0.034]; 42: +0.011 [-0.023, +0.052]; 1234: -0.011 [-0.057, +0.034]"
+phrase_overlap,one,206,114,92,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.043 ± 0.011,"13: +0.033 [+0.000, +0.074]; 42: +0.043 [+0.010, +0.090]; 1234: +0.054 [+0.011, +0.103]"
+phrase_overlap,one,206,114,92,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.021 ± 0.014,"13: +0.006 [-0.019, +0.031]; 42: +0.024 [-0.003, +0.054]; 1234: +0.033 [+0.007, +0.063]"
+phrase_overlap,one,206,114,92,,difference (ablation 4),qwen2.5-1.5b-lora-lambda2-norevneg (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),f1_NEGATIVE_OTHER,-0.089 ± 0.032,"13: -0.084 [-0.214, +0.031]; 42: -0.123 [-0.282, +0.010]; 1234: -0.059 [-0.157, +0.000]"
+phrase_overlap,one,206,114,92,,difference (ablation 5),qwen2.5-1.5b-lora-lambda2-words (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,-0.007 ± 0.005,"13: -0.005 [-0.031, +0.015]; 42: -0.012 [-0.051, +0.025]; 1234: -0.003 [-0.024, +0.015]"
+phrase_overlap,one,206,114,92,,difference (ablation 6),qwen2.5-0.5b-lora-lambda2 (symmetrized) - qwen2.5-0.5b-lora-lambda0 (symmetrized),hard_cons,0.018 ± 0.017,"13: +0.033 [+0.000, +0.073]; 42: +0.000 [-0.043, +0.044]; 1234: +0.022 [+0.000, +0.056]"
+phrase_overlap,one,206,114,92,,difference (ablation 7),deberta-v3-base (twin-only) - deberta-v3-base (single),hard_cons,0.007 ± 0.006,"13: +0.011 [+0.000, +0.034]; 42: +0.000 [+0.000, +0.000]; 1234: +0.011 [+0.000, +0.034]"
+phrase_overlap,one,206,114,92,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),weighted_f1,0.027 ± 0.032,"13: -0.006 [-0.050, +0.038]; 42: +0.030 [-0.019, +0.080]; 1234: +0.058 [+0.010, +0.110]"
+phrase_overlap,one,206,114,92,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),hard_cons,0.036 ± 0.044,"13: -0.011 [-0.061, +0.034]; 42: +0.043 [+0.000, +0.097]; 1234: +0.076 [+0.024, +0.132]"
+cue_status,agrees,282,141,141,,score,deberta-v3-base (single),weighted_f1,0.931 ± 0.015,
+cue_status,agrees,282,141,141,,score,deberta-v3-base (single),soft_cons,0.903 ± 0.008,
+cue_status,agrees,282,141,141,,score,deberta-v3-base (single),hard_cons,0.846 ± 0.027,
+cue_status,agrees,282,141,141,,score,deberta-v3-base (single),macro_f1,0.931 ± 0.015,
+cue_status,agrees,282,141,141,,score,deberta-v3-base (single),accuracy,0.875 ± 0.027,
+cue_status,agrees,282,141,141,,score,deberta-v3-base (twin-only),weighted_f1,0.928 ± 0.018,
+cue_status,agrees,282,141,141,,score,deberta-v3-base (twin-only),soft_cons,0.941 ± 0.016,
+cue_status,agrees,282,141,141,,score,deberta-v3-base (twin-only),hard_cons,0.870 ± 0.030,
+cue_status,agrees,282,141,141,,score,deberta-v3-base (twin-only),macro_f1,0.928 ± 0.018,
+cue_status,agrees,282,141,141,,score,deberta-v3-base (twin-only),accuracy,0.870 ± 0.030,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-zero-shot (single),weighted_f1,0.306,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-zero-shot (single),soft_cons,0.085,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-zero-shot (single),hard_cons,0.064,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-zero-shot (single),macro_f1,0.306,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-zero-shot (single),accuracy,0.323,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda0 (single),weighted_f1,0.950 ± 0.008,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.882 ± 0.023,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda0 (single),hard_cons,0.870 ± 0.022,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda0 (single),macro_f1,0.950 ± 0.008,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda0 (single),accuracy,0.911 ± 0.016,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),weighted_f1,0.957 ± 0.006,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),soft_cons,0.948 ± 0.004,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),hard_cons,0.924 ± 0.011,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),macro_f1,0.957 ± 0.006,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),accuracy,0.924 ± 0.011,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.953 ± 0.007,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda2 (single),soft_cons,0.896 ± 0.020,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.884 ± 0.023,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda2 (single),macro_f1,0.953 ± 0.007,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda2 (single),accuracy,0.917 ± 0.014,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.961 ± 0.002,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),soft_cons,0.960 ± 0.004,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),hard_cons,0.931 ± 0.004,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),macro_f1,0.961 ± 0.002,
+cue_status,agrees,282,141,141,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),accuracy,0.931 ± 0.004,
+cue_status,agrees,282,141,141,,difference (ablation 1),qwen2.5-1.5b-lora-lambda0 (single) - qwen2.5-1.5b-zero-shot (single),weighted_f1,0.644 ± 0.008,"13: +0.637 [+0.574, +0.697]; 42: +0.644 [+0.585, +0.703]; 1234: +0.652 [+0.590, +0.712]"
+cue_status,agrees,282,141,141,,difference (ablation 2),qwen2.5-1.5b-lora-lambda2 (single) - qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.014 ± 0.019,"13: +0.007 [-0.014, +0.028]; 42: +0.035 [+0.007, +0.071]; 1234: +0.000 [-0.043, +0.035]"
+cue_status,agrees,282,141,141,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.047 ± 0.022,"13: +0.071 [+0.028, +0.121]; 42: +0.028 [+0.007, +0.057]; 1234: +0.043 [+0.014, +0.078]"
+cue_status,agrees,282,141,141,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.008 ± 0.007,"13: +0.016 [+0.000, +0.032]; 42: +0.002 [-0.011, +0.015]; 1234: +0.007 [-0.004, +0.021]"
+cue_status,agrees,282,141,141,,difference (ablation 4),qwen2.5-1.5b-lora-lambda2-norevneg (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),f1_NEGATIVE_OTHER,0.000 ± 0.000,"13: +0.000 [+0.000, +0.000]; 42: +0.000 [+0.000, +0.000]; 1234: +0.000 [+0.000, +0.000]"
+cue_status,agrees,282,141,141,,difference (ablation 5),qwen2.5-1.5b-lora-lambda2-words (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.004 ± 0.006,"13: +0.000 [-0.011, +0.011]; 42: +0.011 [-0.008, +0.034]; 1234: +0.000 [-0.019, +0.019]"
+cue_status,agrees,282,141,141,,difference (ablation 6),qwen2.5-0.5b-lora-lambda2 (symmetrized) - qwen2.5-0.5b-lora-lambda0 (symmetrized),hard_cons,0.021 ± 0.021,"13: +0.043 [+0.007, +0.085]; 42: +0.021 [-0.007, +0.057]; 1234: +0.000 [-0.021, +0.021]"
+cue_status,agrees,282,141,141,,difference (ablation 7),deberta-v3-base (twin-only) - deberta-v3-base (single),hard_cons,0.024 ± 0.004,"13: +0.021 [+0.000, +0.050]; 42: +0.021 [+0.000, +0.050]; 1234: +0.028 [+0.007, +0.057]"
+cue_status,agrees,282,141,141,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),weighted_f1,0.030 ± 0.014,"13: +0.022 [-0.009, +0.051]; 42: +0.046 [+0.017, +0.078]; 1234: +0.021 [+0.000, +0.045]"
+cue_status,agrees,282,141,141,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),hard_cons,0.085 ± 0.025,"13: +0.071 [+0.021, +0.121]; 42: +0.113 [+0.064, +0.170]; 1234: +0.071 [+0.028, +0.121]"
+cue_status,misleads,10,5,5,too small to read,score,deberta-v3-base (single),weighted_f1,0.800 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,deberta-v3-base (single),soft_cons,1.000 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,deberta-v3-base (single),hard_cons,0.800 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,deberta-v3-base (single),macro_f1,0.800 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,deberta-v3-base (single),accuracy,0.800 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,deberta-v3-base (twin-only),weighted_f1,0.800 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,deberta-v3-base (twin-only),soft_cons,1.000 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,deberta-v3-base (twin-only),hard_cons,0.800 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,deberta-v3-base (twin-only),macro_f1,0.800 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,deberta-v3-base (twin-only),accuracy,0.800 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-zero-shot (single),weighted_f1,0.417,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-zero-shot (single),soft_cons,0.000,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-zero-shot (single),hard_cons,0.000,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-zero-shot (single),macro_f1,0.417,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-zero-shot (single),accuracy,0.500,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda0 (single),weighted_f1,0.706 ± 0.048,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.733 ± 0.115,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda0 (single),hard_cons,0.533 ± 0.115,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda0 (single),macro_f1,0.706 ± 0.048,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda0 (single),accuracy,0.667 ± 0.058,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),weighted_f1,0.711 ± 0.077,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),soft_cons,0.867 ± 0.115,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),hard_cons,0.667 ± 0.115,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),macro_f1,0.711 ± 0.077,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),accuracy,0.667 ± 0.115,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.733 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda2 (single),soft_cons,0.800 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.600 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda2 (single),macro_f1,0.733 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda2 (single),accuracy,0.700 ± 0.000,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.711 ± 0.077,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),soft_cons,0.867 ± 0.115,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),hard_cons,0.667 ± 0.115,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),macro_f1,0.711 ± 0.077,
+cue_status,misleads,10,5,5,too small to read,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),accuracy,0.667 ± 0.115,
+cue_status,misleads,10,5,5,too small to read,difference (ablation 1),qwen2.5-1.5b-lora-lambda0 (single) - qwen2.5-1.5b-zero-shot (single),weighted_f1,0.289 ± 0.048,"13: +0.317 [-0.106, +0.587]; 42: +0.233 [-0.143, +0.490]; 1234: +0.317 [-0.106, +0.587]"
+cue_status,misleads,10,5,5,too small to read,difference (ablation 2),qwen2.5-1.5b-lora-lambda2 (single) - qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.067 ± 0.115,"13: +0.000 [+0.000, +0.000]; 42: +0.200 [+0.000, +0.600]; 1234: +0.000 [+0.000, +0.000]"
+cue_status,misleads,10,5,5,too small to read,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.067 ± 0.115,"13: +0.000 [+0.000, +0.000]; 42: +0.000 [+0.000, +0.000]; 1234: +0.200 [+0.000, +0.600]"
+cue_status,misleads,10,5,5,too small to read,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,-0.022 ± 0.077,"13: -0.067 [-0.257, +0.000]; 42: -0.067 [-0.257, +0.000]; 1234: +0.067 [+0.000, +0.257]"
+cue_status,misleads,10,5,5,too small to read,difference (ablation 4),qwen2.5-1.5b-lora-lambda2-norevneg (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),f1_NEGATIVE_OTHER,0.000 ± 0.000,"13: +0.000 [+0.000, +0.000]; 42: +0.000 [+0.000, +0.000]; 1234: +0.000 [+0.000, +0.000]"
+cue_status,misleads,10,5,5,too small to read,difference (ablation 5),qwen2.5-1.5b-lora-lambda2-words (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,-0.044 ± 0.077,"13: +0.000 [+0.000, +0.000]; 42: +0.000 [+0.000, +0.000]; 1234: -0.133 [-0.514, +0.000]"
+cue_status,misleads,10,5,5,too small to read,difference (ablation 6),qwen2.5-0.5b-lora-lambda2 (symmetrized) - qwen2.5-0.5b-lora-lambda0 (symmetrized),hard_cons,0.000 ± 0.200,"13: +0.200 [+0.000, +0.600]; 42: +0.000 [+0.000, +0.000]; 1234: -0.200 [-0.600, +0.000]"
+cue_status,misleads,10,5,5,too small to read,difference (ablation 7),deberta-v3-base (twin-only) - deberta-v3-base (single),hard_cons,0.000 ± 0.000,"13: +0.000 [+0.000, +0.000]; 42: +0.000 [+0.000, +0.000]; 1234: +0.000 [+0.000, +0.000]"
+cue_status,misleads,10,5,5,too small to read,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),weighted_f1,-0.089 ± 0.077,"13: -0.133 [-0.514, +0.000]; 42: -0.133 [-0.514, +0.000]; 1234: +0.000 [+0.000, +0.000]"
+cue_status,misleads,10,5,5,too small to read,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),hard_cons,-0.133 ± 0.115,"13: -0.200 [-0.600, +0.000]; 42: -0.200 [-0.600, +0.000]; 1234: +0.000 [+0.000, +0.000]"
+cue_status,uninformative,368,237,131,,score,deberta-v3-base (single),weighted_f1,0.754 ± 0.027,
+cue_status,uninformative,368,237,131,,score,deberta-v3-base (single),soft_cons,0.845 ± 0.027,
+cue_status,uninformative,368,237,131,,score,deberta-v3-base (single),hard_cons,0.771 ± 0.040,
+cue_status,uninformative,368,237,131,,score,deberta-v3-base (single),macro_f1,0.730 ± 0.029,
+cue_status,uninformative,368,237,131,,score,deberta-v3-base (single),accuracy,0.753 ± 0.029,
+cue_status,uninformative,368,237,131,,score,deberta-v3-base (twin-only),weighted_f1,0.753 ± 0.024,
+cue_status,uninformative,368,237,131,,score,deberta-v3-base (twin-only),soft_cons,0.891 ± 0.004,
+cue_status,uninformative,368,237,131,,score,deberta-v3-base (twin-only),hard_cons,0.794 ± 0.026,
+cue_status,uninformative,368,237,131,,score,deberta-v3-base (twin-only),macro_f1,0.730 ± 0.024,
+cue_status,uninformative,368,237,131,,score,deberta-v3-base (twin-only),accuracy,0.751 ± 0.025,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-zero-shot (single),weighted_f1,0.303,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-zero-shot (single),soft_cons,0.214,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-zero-shot (single),hard_cons,0.115,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-zero-shot (single),macro_f1,0.249,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-zero-shot (single),accuracy,0.255,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda0 (single),weighted_f1,0.750 ± 0.019,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.720 ± 0.016,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda0 (single),hard_cons,0.695 ± 0.020,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda0 (single),macro_f1,0.728 ± 0.020,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda0 (single),accuracy,0.745 ± 0.021,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),weighted_f1,0.773 ± 0.007,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),soft_cons,0.885 ± 0.023,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),hard_cons,0.812 ± 0.012,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),macro_f1,0.751 ± 0.009,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda0 (symmetrized),accuracy,0.770 ± 0.008,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.756 ± 0.016,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda2 (single),soft_cons,0.735 ± 0.004,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.715 ± 0.009,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda2 (single),macro_f1,0.732 ± 0.017,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda2 (single),accuracy,0.752 ± 0.016,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.773 ± 0.015,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),soft_cons,0.865 ± 0.016,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),hard_cons,0.812 ± 0.018,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),macro_f1,0.756 ± 0.020,
+cue_status,uninformative,368,237,131,,score,qwen2.5-1.5b-lora-lambda2 (symmetrized),accuracy,0.770 ± 0.016,
+cue_status,uninformative,368,237,131,,difference (ablation 1),qwen2.5-1.5b-lora-lambda0 (single) - qwen2.5-1.5b-zero-shot (single),weighted_f1,0.447 ± 0.019,"13: +0.465 [+0.400, +0.530]; 42: +0.450 [+0.385, +0.514]; 1234: +0.426 [+0.360, +0.493]"
+cue_status,uninformative,368,237,131,,difference (ablation 2),qwen2.5-1.5b-lora-lambda2 (single) - qwen2.5-1.5b-lora-lambda0 (single),soft_cons,0.015 ± 0.020,"13: +0.000 [-0.037, +0.038]; 42: +0.008 [-0.031, +0.048]; 1234: +0.038 [-0.022, +0.096]"
+cue_status,uninformative,368,237,131,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),hard_cons,0.097 ± 0.009,"13: +0.092 [+0.045, +0.143]; 42: +0.092 [+0.045, +0.143]; 1234: +0.107 [+0.057, +0.162]"
+cue_status,uninformative,368,237,131,,difference (ablation 3),qwen2.5-1.5b-lora-lambda2 (symmetrized) - qwen2.5-1.5b-lora-lambda2 (single),weighted_f1,0.017 ± 0.015,"13: -0.001 [-0.029, +0.028]; 42: +0.024 [-0.004, +0.053]; 1234: +0.028 [-0.002, +0.057]"
+cue_status,uninformative,368,237,131,,difference (ablation 4),qwen2.5-1.5b-lora-lambda2-norevneg (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),f1_NEGATIVE_OTHER,-0.075 ± 0.027,"13: -0.059 [-0.121, +0.001]; 42: -0.107 [-0.179, -0.040]; 1234: -0.061 [-0.118, -0.006]"
+cue_status,uninformative,368,237,131,,difference (ablation 5),qwen2.5-1.5b-lora-lambda2-words (symmetrized) - qwen2.5-1.5b-lora-lambda2 (symmetrized),weighted_f1,0.023 ± 0.007,"13: +0.029 [-0.001, +0.060]; 42: +0.016 [-0.013, +0.047]; 1234: +0.025 [-0.008, +0.060]"
+cue_status,uninformative,368,237,131,,difference (ablation 6),qwen2.5-0.5b-lora-lambda2 (symmetrized) - qwen2.5-0.5b-lora-lambda0 (symmetrized),hard_cons,-0.015 ± 0.035,"13: -0.046 [-0.090, -0.007]; 42: -0.023 [-0.058, +0.008]; 1234: +0.023 [-0.016, +0.064]"
+cue_status,uninformative,368,237,131,,difference (ablation 7),deberta-v3-base (twin-only) - deberta-v3-base (single),hard_cons,0.023 ± 0.015,"13: +0.023 [+0.000, +0.052]; 42: +0.008 [+0.000, +0.024]; 1234: +0.038 [+0.008, +0.074]"
+cue_status,uninformative,368,237,131,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),weighted_f1,0.019 ± 0.041,"13: -0.008 [-0.057, +0.041]; 42: -0.002 [-0.054, +0.052]; 1234: +0.065 [+0.011, +0.119]"
+cue_status,uninformative,368,237,131,,difference (proposed system minus DeBERTa),qwen2.5-1.5b-lora-lambda2 (symmetrized) - deberta-v3-base (single),hard_cons,0.041 ± 0.058,"13: +0.015 [-0.054, +0.087]; 42: +0.000 [-0.069, +0.072]; 1234: +0.107 [+0.031, +0.183]"
