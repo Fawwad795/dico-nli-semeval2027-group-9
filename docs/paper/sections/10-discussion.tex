@@ -1,5 +1,27 @@
-% Placeholder. Aqib Raza replaces this file; keep the heading and the label.
 \section{Discussion and Limitations}
 \label{sec:discussion}
 
-\emph{Written by Aqib Raza; arrives with their pull request.}
+\paragraph{Strongest finding.} Averaging the two orders raises \HardCons{} on every system tested for it: \resms{+0.071}{0.012} for the proposed system, \resms{+0.085}{0.004} at $\lambda = 0$, $+0.296$ zero-shot (one run) and \resms{+0.023}{0.009} for the encoder, all shown (\cref{tab:ablations}). It needs no training. Weighted F1 does not move with it in a way our rule can show, except zero-shot, so most of the gain is in pairs that were right in one order (\cref{fig:pairs}).
+
+\paragraph{Which choices mattered.} LoRA adaptation is the largest effect, 0.549 weighted F1 over zero-shot. Symmetrized decoding is next, on \HardCons{}. The training loss is not shown to add to either: no difference between $\lambda = 2$ and $\lambda = 0$ is shown in the single-pass comparison of \cref{tab:ablations}. Writing the answers as words hurts the untrained model under symmetrized decoding and is not shown to change the trained one.
+
+\paragraph{Negative and unexpected results.} H6 is contradicted under its fixed criterion and H7 is not supported. The decoder's lead over the encoder is not shown. Leaving out the reversed negatives lowers \NO{} F1 (shown at $\lambda = 0$, single pass) while \HardCons{} rises (shown only at $\lambda = 0$, symmetrized). The label-word variant, an ablation, has the highest development weighted F1 of the trained systems (0.854 symmetrized). Choosing it after seeing that would be selection on our test set, so the proposed system stays as fixed.
+
+\paragraph{Observation and explanation.} The preceding paragraphs are measurements. We offer three explanations, none of them tested. Training on both orders may already teach most of the rule, which leaves the consistency term little to do. Averaging may help because the more confident order is more often right. The runs without reversed negatives answer \NO{} less often, which could produce both the lower \NO{} F1 and the higher \HardCons{}.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\item The development set doubles as the test set. Nothing was chosen on it, but there is no second set to confirm a result.
+\item There are 277 reversible pairs, so one pair moves a consistency score by 0.0036, and three seeds.
+\item English only; 22\% of development phrases (155 of 712) also occur in train, and both main systems score higher on those pairs (\cref{sec:results-robustness}).
+\item $\Rev(\NO) = \NO$ is our assumption. The ablation that removes it also removes training inputs, so it does not isolate the assumption.
+\item One decoder family, at two sizes, and one encoder.
+\item The 82 verdicts carry no correction for multiple comparisons; some comparisons are counted in two tables.
+\item $\lambda = 2$ is the edge of the grid and weakly determined: the validation means differ by 0.008, less than the spread across seeds.
+\item Class weighting was not run, although the condition for it was met (deviation D10, \cref{app:deviations}).
+\item Compute and time limited the runs to one GPU type, three seeds and one learning-rate setting. The encoder ran on a different GPU.
+\end{itemize}
+
+\paragraph{Next steps.} Score the official test set when it is released on 10 January 2027, with the systems as fixed here. Test class weighting for \NO{}, the weakest label of every trained system. Extend the $\lambda$ grid above 2, and add seeds. Test label words as a pre-registered variant on data that did not suggest it.

@@ -1,0 +1,5 @@
+:root, [data-pcv-slide] {
+  --pcv-bg: var(--surface); --pcv-ink: var(--ink); --pcv-ink-2: var(--ink-secondary);
+  --pcv-rule: var(--line); --pcv-accent: var(--ink); --pcv-margin: var(--space-6);
+  --pcv-font-display: var(--font-display); --pcv-font-text: var(--font-body);
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Watch it read both ways</title>
+<link rel="stylesheet" href="/__pcv__/pcv.css">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/components/bundle.css">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<main data-pcv-slide id="host"></main>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="/design-system/components/bundle.js"></script>
+<script>
+const D = window.DicoSlides, h = React.createElement;
+ReactDOM.flushSync(() => ReactDOM.createRoot(document.getElementById('host')).render(
+  h(D.Slide, {"kicker": "Demo · saved checkpoint, seed 13", "title": "Watch it read both ways", "number": 18, "footer": "Group 9", source: h(D.SourceNote,{"path": "experiments/2026-11-25-decoder-final-track1/probabilities/qwen2.5-1.5b-lora-lambda2-seed13__forward.csv", "seeds": "13 (one seed)", "dataCommit": "588968e"})}, h(D.DemoReadout,{"text1": "in a lush green field", "text2": "in the field", "forward": [0.00026083709, 0.998387, 2.7492026e-05, 0.00132464], "reverse": [0.00013971566, 5.1398518e-05, 0.9990994, 0.0007095347], "gold": "FORWARD_ENTAILMENT"}))));
+window.PCV_READY = document.fonts.ready;
+</script>
+</body>
+</html>

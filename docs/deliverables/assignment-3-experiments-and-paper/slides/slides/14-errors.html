@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Negative pairs are hardest</title>
+<link rel="stylesheet" href="/__pcv__/pcv.css">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/components/bundle.css">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<main data-pcv-slide id="host"></main>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="/design-system/components/bundle.js"></script>
+<script>
+const D = window.DicoSlides, h = React.createElement;
+ReactDOM.flushSync(() => ReactDOM.createRoot(document.getElementById('host')).render(
+  h(D.Slide, {"kicker": "What happened", "title": "Negative pairs are hardest", "number": 14, "footer": "Group 9", source: h(D.SourceNote,{"path": "experiments/2026-11-30-results-track1/tables/main_results.csv", "seeds": "13, 42, 1234", "dataCommit": "588968e"})}, h('div',{style:{display:'flex',flexDirection:'column',gap:'48px',alignItems:'flex-start',width:'100%'}},h(D.CompareBars,{"items": [{"label": "EQ \u00b7 Equivalence", "value": 0.822, "tone": "equivalence"}, {"label": "FWD \u00b7 Forward entailment", "value": 0.886, "tone": "forward"}, {"label": "BWD \u00b7 Backward entailment", "value": 0.884, "tone": "backward"}, {"label": "NEG \u00b7 Negative / other", "value": 0.605, "tone": "negative"}]}),h('span',{style:{font:'500 28px/1.35 var(--font-body)',color:'var(--ink-secondary)'}},"F1 per label, ours, one read; EQ \u00b1 0.015, FWD \u00b1 0.002, BWD \u00b1 0.003, NEG \u00b1 0.024")))));
+window.PCV_READY = document.fonts.ready;
+</script>
+</body>
+</html>

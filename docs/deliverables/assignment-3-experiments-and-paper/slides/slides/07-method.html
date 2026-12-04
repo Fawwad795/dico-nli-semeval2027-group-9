@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Ask twice, then average</title>
+<link rel="stylesheet" href="/__pcv__/pcv.css">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/components/bundle.css">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<main data-pcv-slide id="host"></main>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="/design-system/components/bundle.js"></script>
+<script>
+const D = window.DicoSlides, h = React.createElement;
+ReactDOM.flushSync(() => ReactDOM.createRoot(document.getElementById('host')).render(
+  h(D.Slide, {"kicker": "Our idea", "title": "Ask twice, then average", "lead": "Training also rewards answers that agree when flipped", "number": 7, "footer": "Group 9"}, h(D.StoryPath,{"steps": [{"icon": "pair", "title": "Read the pair"}, {"icon": "flip", "title": "Read it flipped"}, {"icon": "swap", "title": "Align the answers"}, {"icon": "check", "title": "Average them"}]}))));
+window.PCV_READY = document.fonts.ready;
+</script>
+</body>
+</html>

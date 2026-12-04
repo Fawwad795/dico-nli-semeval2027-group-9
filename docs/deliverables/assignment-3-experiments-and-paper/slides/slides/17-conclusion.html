@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Reading twice is what helped</title>
+<link rel="stylesheet" href="/__pcv__/pcv.css">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/components/bundle.css">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<main data-pcv-slide id="host"></main>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="/design-system/components/bundle.js"></script>
+<script>
+const D = window.DicoSlides, h = React.createElement;
+ReactDOM.flushSync(() => ReactDOM.createRoot(document.getElementById('host')).render(
+  h(D.Slide, {"kicker": "Conclusion", "title": "Reading twice is what helped", "number": 17, "footer": "Group 9"}, h(D.Callout,{"icon": "check"},"Averaging made more pairs right. Flip training: gain not shown."))));
+window.PCV_READY = document.fonts.ready;
+</script>
+</body>
+</html>

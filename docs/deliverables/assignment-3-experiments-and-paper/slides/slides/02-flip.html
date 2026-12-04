@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Flip the pair, flip the answer</title>
+<link rel="stylesheet" href="/__pcv__/pcv.css">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/components/bundle.css">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<main data-pcv-slide id="host"></main>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="/design-system/components/bundle.js"></script>
+<script>
+const D = window.DicoSlides, h = React.createElement;
+ReactDOM.flushSync(() => ReactDOM.createRoot(document.getElementById('host')).render(
+  h(D.Slide, {"kicker": "The puzzle", "title": "Flip the pair, flip the answer", "number": 2, "footer": "Group 9", source: h(D.SourceNote,{"path": "datasets/dico-nli/final_data/dev/dico_nli_dev_track1_reference.csv", "dataCommit": "588968e", "note": "one pair, drawn with seed 13"})}, h(D.PhrasePair,{"text1": "in a lush green field", "text2": "in the field", "label": "FORWARD_ENTAILMENT", "showReverse": true}))));
+window.PCV_READY = document.fonts.ready;
+</script>
+</body>
+</html>
