@@ -1,17 +1,24 @@
-% Appendices. Each owner's appendix is its own \section here; Fawwad collects them.
+% Appendices, set in one column like the Assignment 2 report.
+\onecolumn
+\raggedbottom
+\begin{center}
+{\LARGE\bfseries Appendices}
+\end{center}
+\vspace{4pt}
 \appendix
-
+\crefalias{section}{appendix}
+\FloatBarrier
 \section{Deviations from the Planned Protocol}
 \label{app:deviations}
 
-The protocol was written before the final runs. \Cref{tab:deviations} lists each point where the runs differ from it. Training and model selection are unchanged in all of them except where the table says so.
+The protocol was written before the final runs. \Cref{tab:deviations} lists each point where the runs differ from it. Training and model selection are unchanged in every row unless the row says otherwise.
 
-\begin{table*}[t]
+\begin{table*}[!htb]
 \centering
 \small
 \begin{tabular}{@{}N{0.03\textwidth}L{0.24\textwidth}L{0.31\textwidth}L{0.34\textwidth}@{}}
 \toprule
- & The plan said & What was done & Why \\
+ & Planned & What was done & Why \\
 \midrule
 D1 & Validation \HardCons{} is reported beside the choice of $\lambda$. & Each job saves its validation probabilities in both orders, for the kept epoch. & The earlier code logged validation weighted F1 and accuracy only and saved no validation predictions. Both orders also give symmetrized validation scores. \\
 \addlinespace
@@ -33,56 +40,89 @@ D9 & A difference smaller than the spread across seeds counts as no difference; 
 \addlinespace
 D10 & If the F1 of \NO{} falls clearly below the other labels, class weighting becomes a candidate ablation. & Not run, although the condition was met on the first trained seed (\NO{} F1 0.632 against 0.819 to 0.887 for the other labels). & Class weighting changes the objective whose consistency effect is under study, and no hypothesis covers it. The run without reversed negatives, the counts of \NO{} answers and the error analysis study that label instead. \\
 \addlinespace
-D11 & The error-category rules and their word lists are committed before the final runs. & The category families were fixed in the plan before the runs. The exact word lists and their code were written on 3 December 2026, after the final predictions existed. & The implementation was not finished in time. The tags are therefore retrospective, and \cref{sec:errors} says so. The examples and demo cases are seeded random draws, not hand-picked. \\
+D11 & The error-category rules and their word lists are committed before the final runs. & The category families were fixed before the runs. The exact word lists and their code were written on 3 December 2026, after the final predictions existed. & The implementation was not finished in time. The tags are therefore retrospective, and \cref{sec:errors} says so. The examples and demo cases are seeded random draws, not hand-picked. \\
 \bottomrule
 \end{tabular}
 \caption{Deviations from the protocol fixed before the final runs.}
 \label{tab:deviations}
 \end{table*}
 
+\FloatBarrier
 \section{Run Records}
 \label{app:runs}
 
 Every reported number traces to a file in the project repository. The folder \nolinkurl{experiments/2026-11-25-decoder-final-track1/} holds, for each of the 32 jobs, the single-pass and symmetrized predictions in the official format with the scorer's output, the validation and development probabilities in both orders, and a run record with the configuration, the per-epoch history, the kept epoch, the measured seconds and memory, the library versions and the identity of the code. It also holds the two job lists, the logs of both launches, the file that records the choice of $\lambda$, and the billing figures.
 
+Each job ran on Modal with torch 2.14.0, transformers 5.17.0 and peft 0.21.3, and passed each step's 16 pairs through the model 8 at a time. A three-epoch run of the 1.5B model took 411 to 509 seconds of training at a peak of 16.3 GB of GPU memory; the 0.5B model took 319 to 352 seconds at 6.0 GB. The 32 jobs used 3.7 hours of measured GPU work and were billed 3.87 US dollars in total. No job failed, and none was rerun.
+
+All 32 jobs ran the same version of the method code, recorded as one digest of the source shipped to the container. To check that a run repeats, the final runs include the untrained model and seed 13 at $\lambda = 0$ and $\lambda = 1$, which had first been run twelve days earlier, before the ablation options existed in the code. In all three, the development probabilities in both orders are identical to those of the earlier run. Given the seed and the GPU type, the pipeline is deterministic.
+
+The order of events keeps the development set out of the choice of $\lambda$. Each job wrote its development probabilities to a separate folder. The choice was computed from the validation folders alone and recorded in the project repository. Only then were the development folders of those runs retrieved, and the repository history shows that order.
+
+\FloatBarrier
 \section{Training Curves}
 \label{app:curves}
 
 \Cref{fig:curves} shows the validation weighted F1 of every trained run after each epoch. A star marks the epoch each run kept, the one with the highest validation weighted F1.
 
-\begin{figure*}[t]
+\begin{figure*}[!htb]
 \centering
 \includegraphics[width=\textwidth]{results-f6-training-curves}
 \caption{Validation weighted F1 per epoch for every trained run, by seed; a star marks the kept epoch. Source: \texttt{tables/training\_history.csv} in the final-runs folder.}
 \label{fig:curves}
 \end{figure*}
 
+\FloatBarrier
 \section{Additional Results}
 \label{app:more-results}
 
 This appendix continues \cref{sec:results}. Every number comes from the same tables.
 
+\FloatBarrier
 \subsection{The consistency weight}
 \label{sec:results-lambda}
 
-\paragraph{Measurement.} \Cref{fig:lambda} shows the evidence behind the choice of $\lambda$, all of it on validation data. The single-pass validation weighted F1 means are 0.788, 0.792, 0.789, 0.787 and 0.795 for $\lambda = 0$, 0.25, 0.5, 1 and 2, with standard deviations of 0.016 to 0.022 across seeds. Validation \HardCons{} is highest at $\lambda = 1$ (single 0.775, symmetrized 0.858), where the spread across seeds is also among the widest (0.042 single) and where one seed kept its first epoch, the only run of the grid to do so. % experiments/2026-11-25-decoder-final-track1/tables/validation_grid.csv
+\Cref{fig:lambda} shows the evidence behind the choice of $\lambda$, all of it on validation data. The single-pass validation weighted F1 means are 0.788, 0.792, 0.789, 0.787 and 0.795 for $\lambda = 0$, 0.25, 0.5, 1 and 2, with standard deviations of 0.016 to 0.022 across seeds. Validation \HardCons{} is highest at $\lambda = 1$ (single 0.775, symmetrized 0.858), where the spread across seeds is also among the widest (0.042 single) and where one seed kept its first epoch, the only run of the grid to do so. % experiments/2026-11-25-decoder-final-track1/tables/validation_grid.csv
 On development data, which played no part in the choice, the single-pass weighted F1 of the four grid values lies between 0.810 and 0.823 (\cref{tab:main}).
 
-\begin{figure*}[t]
+\begin{figure*}[!htb]
 \centering
 \includegraphics[width=\textwidth]{results-f2-validation-vs-lambda}
 \caption{Validation weighted F1 and \HardCons{} against $\lambda$, mean and standard deviation over three seeds, single pass and symmetrized. $\lambda = 0$ is the comparison system and was not in the selection grid. Source: \texttt{experiments/\allowbreak{}2026-11-25-decoder-final-track1/\allowbreak{}tables/\allowbreak{}validation\_grid.csv}.}
 \label{fig:lambda}
 \end{figure*}
 
-\paragraph{Interpretation.} The validation curve is flat within its seed spread, so the selection rule picked the upper edge of the grid by a margin smaller than the noise. On development data the four grid values lie within 0.013 of each other on single-pass weighted F1, about the size of one seed's spread.
+The validation curve is flat within its seed spread, so the selection rule picked the upper edge of the grid by a margin smaller than the noise. On development data the four grid values lie within 0.013 of each other on single-pass weighted F1, about the size of one seed's spread.
 
+\Cref{tab:grid} gives the scores on the development set for the three grid values that were not chosen.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+System & Decoding & Weighted F1 & \SoftCons{} & \HardCons{} & Macro F1 & \NO{} F1 \\
+\midrule
+LoRA, $\lambda = 0.25$ & single & \resms{0.817}{0.009} & \resms{0.813}{0.008} & \resms{0.792}{0.008} & \resms{0.794}{0.009} & \resms{0.606}{0.023} \\
+ & symmetrized & \resms{0.835}{0.007} & \resms{0.918}{0.021} & \resms{0.868}{0.015} & \resms{0.813}{0.008} & \resms{0.633}{0.021} \\
+LoRA, $\lambda = 0.5$ & single & \resms{0.820}{0.006} & \resms{0.803}{0.042} & \resms{0.785}{0.039} & \resms{0.796}{0.005} & \resms{0.601}{0.017} \\
+ & symmetrized & \resms{0.837}{0.002} & \resms{0.907}{0.015} & \resms{0.863}{0.007} & \resms{0.814}{0.002} & \resms{0.630}{0.006} \\
+LoRA, $\lambda = 1$ & single & \resms{0.810}{0.016} & \resms{0.829}{0.014} & \resms{0.806}{0.015} & \resms{0.783}{0.021} & \resms{0.564}{0.071} \\
+ & symmetrized & \resms{0.826}{0.016} & \resms{0.940}{0.040} & \resms{0.882}{0.025} & \resms{0.800}{0.021} & \resms{0.589}{0.062} \\
+\bottomrule
+\end{tabular}
+\caption{Scores on the development set for the grid values that were not chosen on validation, in the form of \cref{tab:main}. They were not used for selection.}
+\label{tab:grid}
+\end{table}
+
+\FloatBarrier
 \subsection{Errors by label}
 \label{sec:results-labels}
 
-\paragraph{Measurement.} \NO{} is the weakest label of every trained system. For the proposed system single pass its F1 is \resms{0.605}{0.024}, against 0.822 to 0.886 for the other three labels; DeBERTa has the same ordering (0.627 against 0.781 to 0.874). \Cref{tab:labels} gives the false positives and false negatives per label. The decoder answers \NO{} more often than gold (119.7 predictions against 106) and is wrong on about 51 of them, while it misses about 38 of the gold negatives. It confuses the two directions rarely: two to three \FW{} answers for gold \BW{} per seed and the same the other way, against 156 for the untrained model. % tables/secondary.csv
+\NO{} is the weakest label of every trained system. For the proposed system single pass its F1 is \resms{0.605}{0.024}, against 0.822 to 0.886 for the other three labels; DeBERTa has the same ordering (0.627 against 0.781 to 0.874). \Cref{tab:labels} gives the false positives and false negatives per label. The decoder answers \NO{} more often than gold (119.7 predictions against 106) and is wrong on about 51 of them, while it misses about 38 of the gold negatives. It confuses the two directions rarely: two to three \FW{} answers for gold \BW{} per seed and the same the other way, against 156 for the untrained model. % tables/secondary.csv
 
-\begin{table}[t]
+\begin{table}[!htb]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -107,69 +147,61 @@ Rev.\ pairs answered \NO{} & \multicolumn{2}{c}{26.3} & \multicolumn{2}{c}{36.3}
 
 The two systems err differently on \EQ{}: the encoder predicts it 41 times wrongly, the decoder 18 times, while the decoder misses it slightly more often (39.7 against 36.0). Symmetrized decoding lowers the decoder's \NO{} answers on reversible pairs from 36.3 to 24.0 but leaves its total \NO{} count almost unchanged (118.7). \Cref{fig:negatives} shows both counts across $\lambda$: neither moves with the consistency weight beyond its seed spread, which at $\lambda = 1$ is wide (94.7 $\pm$ 34.4 \NO{} answers).
 
-\begin{figure*}[t]
+\begin{figure*}[!htb]
 \centering
 \includegraphics[width=0.85\textwidth]{results-f3-negative-vs-lambda}
 \caption{Left: predicted \NO{} over all development instances, against the gold 106. Right: reversible pairs answered \NO{} in at least one order, where the correct count is 0. Mean and standard deviation over three seeds.}
 \label{fig:negatives}
 \end{figure*}
 
-\paragraph{Interpretation.} The preliminary single-seed run left open whether the consistency term suppresses \NO{}. The final runs do not show it: the low count at $\lambda = 1$ in the preliminary seed is one end of a wide spread, not a trend. \NO{} errors are also what keeps symmetrized \SoftCons{} below 1. The scorer counts a \NO{} answer on a reversible pair as incompatible, so the proposed system's symmetrized \SoftCons{} of 0.913 is one minus the share of the 277 pairs it answers \NO{} (24.0 pairs, 0.087).
+The preliminary single-seed run left open whether the consistency term suppresses \NO{}. The final runs do not show it: the low count at $\lambda = 1$ in the preliminary seed is one end of a wide spread, not a trend. \NO{} errors are also what keeps symmetrized \SoftCons{} below 1. The scorer counts a \NO{} answer on a reversible pair as incompatible, so the proposed system's symmetrized \SoftCons{} of 0.913 is one minus the share of the 277 pairs it answers \NO{} (24.0 pairs, 0.087).
 
+\FloatBarrier
 \subsection{Pair outcomes}
 \label{sec:results-pairs}
 
-\paragraph{Measurement.} \Cref{fig:pairs} splits the 277 reversible pairs by outcome. Symmetrized decoding empties the ``inconsistent, one direction right'' class for every decoder (from 31.3 pairs to 0 at $\lambda = 2$). Of those pairs, about 20 become correct in both orders (221.3 to 241.0) and the rest become consistent but wrong (5.3 to 12.0) or wrong in both orders (19.0 to 24.0). The encoder's twin-only variant also empties that class (14.7 to 0) and gains 6.4 correct pairs. % tables/secondary.csv
+\Cref{fig:pairs} splits the 277 reversible pairs by outcome. Symmetrized decoding empties the ``inconsistent, one direction right'' class for every decoder (from 31.3 pairs to 0 at $\lambda = 2$). Of those pairs, about 20 become correct in both orders (221.3 to 241.0) and the rest become consistent but wrong (5.3 to 12.0) or wrong in both orders (19.0 to 24.0). The encoder's twin-only variant also empties that class (14.7 to 0) and gains 6.4 correct pairs. % tables/secondary.csv
 
-\begin{figure*}[t]
+\begin{figure*}[!htb]
 \centering
 \includegraphics[width=0.85\textwidth]{results-f4-pair-outcomes}
 \caption{Outcomes of the 277 reversible pairs, mean over seeds. ``Twin'' is the twin-only symmetrized decoding of DeBERTa.}
 \label{fig:pairs}
 \end{figure*}
 
-\paragraph{Interpretation.} Symmetrization resolves a disagreement between the two orders in favour of the more confident one. Most of the time that order is right, which is why \HardCons{} rises; when it is wrong, the pair becomes consistently wrong, which is why weighted F1 rises much less.
+Symmetrization resolves a disagreement between the two orders in favour of the more confident one. Most of the time that order is right, which is why \HardCons{} rises; when it is wrong, the pair becomes consistently wrong, which is why weighted F1 rises much less.
 
+\FloatBarrier
 \subsection{Do the conclusions hold?}
 \label{sec:results-robustness}
 
-\paragraph{Across seeds.} Every verdict above needs all three seeds to agree. The decoding gain in \HardCons{} holds on every seed for both main decoders ($\lambda = 0$ and 2) and for the encoder; the decoder's lead over the encoder does not hold on seed 13.
+Every verdict above needs all three seeds to agree. The decoding gain in \HardCons{} holds on every seed for both main decoders ($\lambda = 0$ and 2) and for the encoder; the decoder's lead over the encoder does not hold on seed 13.
 
-\paragraph{Across subsets.} The slices of \texttt{tables/\allowbreak{}subgroups.csv} are descriptive and carry no verdict. The decoding gain in \HardCons{} is positive on every length group and every train-overlap group, largest on long pairs (+0.109) and on pairs with no phrase seen in training (+0.096), and close to zero on the 67 instances whose two phrases both occur in training, where both decodings are near the ceiling (\HardCons{} 0.987). The proposed system's lead over the encoder is concentrated in short and medium pairs; on the 139 long instances the two are level (weighted F1 0.740 $\pm$ 0.042 against 0.751 $\pm$ 0.014). Both systems score about 0.94 weighted F1 on the doubly seen instances and 0.75 to 0.79 on the 387 with neither phrase seen, so train overlap raises the absolute scores of both. The misleading length-cue slice has 10 instances and is too small to read.
+The slices of \texttt{tables/\allowbreak{}subgroups.csv} are descriptive and carry no verdict. The decoding gain in \HardCons{} is positive on every length group and every train-overlap group, largest on long pairs (+0.109) and on pairs with no phrase seen in training (+0.096), and close to zero on the 67 instances whose two phrases both occur in training, where both decodings are near the ceiling (\HardCons{} 0.987). The proposed system's lead over the encoder is concentrated in short and medium pairs; on the 139 long instances the two are level (weighted F1 0.740 $\pm$ 0.042 against 0.751 $\pm$ 0.014). Both systems score about 0.94 weighted F1 on the doubly seen instances and 0.75 to 0.79 on the 387 with neither phrase seen, so train overlap raises the absolute scores of both. The misleading length-cue slice has 10 instances and is too small to read.
 
-\paragraph{Across metrics.} \SoftCons{} and \HardCons{} agree in direction on every decoding comparison. Weighted F1 follows them in sign but not in size, which is the gap between H7's \HardCons{} and weighted F1 parts in \cref{sec:ablations}.
+\SoftCons{} and \HardCons{} agree in direction on every decoding comparison. Weighted F1 follows them in sign but not in size, which is the gap between H7's \HardCons{} and weighted F1 parts in \cref{sec:ablations}.
 
-\section{Cost per Run}
-\label{app:cost}
+Four checks separate the effects of \cref{sec:ablations} from noise and confounds.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\item \emph{Seed variance.} The rule requires every seed's interval to exclude zero and the mean to exceed the standard deviation of the per-seed differences. The decoding gain passes on every system. The consistency term does not pass on any metric.
+\item \emph{Epoch selection.} Every run kept the epoch with the best validation weighted F1, and the kept epochs differ between systems: all three seeds kept epoch 3 at $\lambda = 2$, against 3, 3 and 2 at $\lambda = 0$. Part of any difference between two trained systems can therefore come from the length of training and not from the component. Symmetrized decoding is free of this, because both decodings come from the same kept checkpoint. % experiments/2026-11-25-decoder-final-track1/tables/validation_grid.csv
+\item \emph{Data coverage.} Removing the reversed negatives also removes their reverse cross-entropy terms, so the model receives fewer \NO{} training signals. The lower \NO{} F1 and the fewer \NO{} answers may come from that and not from the reversal assumption itself. The training file has a single real reversed negative, so it cannot test the assumption directly.
+\item \emph{Leakage.} On the 67 development instances whose two phrases both occur in the training file, every trained system scores near the ceiling, and the decoding gain there is $+0.013$ \HardCons{}, against $+0.096$ on the 387 instances with neither phrase seen. Memorised phrases do not explain the decoding gain; it is largest where nothing was seen. % tables/subgroups.csv
+\end{itemize}
 
-\Cref{tab:cost} gives the cost of one run of each system; \cref{sec:comparison} discusses the trade-offs.
-
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}N{0.20\textwidth}ccccccN{0.22\textwidth}@{}}
-\toprule
-System & Trained param. & GPU & Train min & GPU \$ & Peak GB & Passes & Exposed for inspection \\
-\midrule
-DeBERTa-v3-base & 184.4M & T4 & 2.3 & 0.023 & not recorded & 1 (2) & label probabilities, encoder attention \\
-Qwen2.5-1.5B zero-shot & 0 & L4 & 0 & 0 & 8.7 & 1 (2) & label probabilities, readable prompt \\
-LoRA 1.5B, $\lambda = 0$ & 4.36M & L4 & 7.2 & 0.096 & 16.2 & 1 (2) & label probabilities, readable prompt \\
-LoRA 1.5B, $\lambda = 2$ & 4.36M & L4 & 7.8 & 0.104 & 16.2 & 1 (2) & label probabilities, readable prompt \\
-LoRA 0.5B, $\lambda = 2$ & 2.16M & L4 & 5.6 & 0.075 & 5.9 & 1 (2) & label probabilities, readable prompt \\
-\bottomrule
-\end{tabular}
-\caption{Cost per run, mean over three seeds. GPU dollars are training seconds times Modal's listed rate (L4 \$0.000222, T4 \$0.000164 per second, modal.com/pricing, read 30 November 2026), without CPU, memory, start-up or scoring; the 32 decoder jobs were billed \$3.87 in all. Passes: forward passes per prediction, symmetrized in parentheses. The systems ran on different GPUs, so the times are not a speed comparison. The encoder's parameter count is from loading \texttt{microsoft/deberta-v3-base} with a four-way head on a CPU.}
-\label{tab:cost}
-\end{table*}
-% run_costs.csv (decoder); experiments/2026-09-29-deberta-base-track1/runs/seed*.json (141.0, 139.9, 140.4 s)
-
-\section{Ablation Table and Error Rates}
+\FloatBarrier
+\clearpage
+\section{Ablation Table}
 \label{app:ablations}
+\label{app:ablation-details}
 
-\Cref{tab:ablations} gives every ablation comparison discussed in \cref{sec:ablations}, with its per-seed intervals and verdict. \Cref{fig:error-rates} draws the error rates of \cref{tab:error-rates}.
+\Cref{tab:ablations} gives every ablation comparison discussed in \cref{sec:ablations}, with its per-seed intervals and verdict. Symmetrized decoding raises \HardCons{} on every seed for $\lambda = 0$, for $\lambda = 2$, for the untrained model and for the encoder, and weighted F1 is never shown lower; for the trained decoders its weighted F1 gain is separated from zero on one seed of three. Between $\lambda = 2$ and $\lambda = 0$ the differences are $+0.016$ \SoftCons{} and $+0.018$ \HardCons{} in a single pass, and $-0.004$ and $+0.004$ symmetrized, none of them shown, so symmetrized decoding brings the two systems closer together. % tables/main_results.csv
 
-\begin{table*}[t]
+Removing the reversed negatives lowers \NO{} F1 by $0.050$ to $0.078$, and the drop is shown at $\lambda = 0$ in a single pass. The same runs are higher on \HardCons{} by 0.025 to 0.039 (shown only for symmetrized $\lambda = 0$, \resms{+0.028}{0.002}), because they answer \NO{} 84.3 to 87.0 times against 114.7 to 119.7 and so lose fewer reversible pairs to that answer. Label words leave the trained system unchanged within the margin; under symmetrized decoding they cost the untrained model 0.120 more weighted F1 than the trained one, the one interaction that is shown. The interaction with model size is neither shown nor equivalent, and its intervals are 0.045 to 0.089 wide. % tables/secondary.csv
+
+\begin{table*}[!h]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -222,9 +254,46 @@ DeBERTa: twin-only $-$ single & & \HardCons{} & \resms{+0.023}{0.009} & [+0.007,
 \label{tab:ablations}
 \end{table*}
 
-\begin{figure*}[t]
+\FloatBarrier
+\clearpage
+\section{Cost per Run}
+\label{app:cost}
+
+\Cref{tab:cost} gives the cost of one run of each system; \cref{sec:comparison} discusses the trade-offs.
+
+\begin{table*}[!h]
 \centering
-\includegraphics[width=\textwidth]{error-f5-error-rates.pdf}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}N{0.20\textwidth}ccccccN{0.22\textwidth}@{}}
+\toprule
+System & Trained param. & GPU & Train min & GPU \$ & Peak GB & Passes & Exposed for inspection \\
+\midrule
+DeBERTa-v3-base & 184.4M & T4 & 2.3 & 0.023 & not recorded & 1 (2) & label probabilities, encoder attention \\
+Qwen2.5-1.5B zero-shot & 0 & L4 & 0 & 0 & 8.7 & 1 (2) & label probabilities, readable prompt \\
+LoRA 1.5B, $\lambda = 0$ & 4.36M & L4 & 7.2 & 0.096 & 16.2 & 1 (2) & label probabilities, readable prompt \\
+LoRA 1.5B, $\lambda = 2$ & 4.36M & L4 & 7.8 & 0.104 & 16.2 & 1 (2) & label probabilities, readable prompt \\
+LoRA 0.5B, $\lambda = 2$ & 2.16M & L4 & 5.6 & 0.075 & 5.9 & 1 (2) & label probabilities, readable prompt \\
+\bottomrule
+\end{tabular}
+\caption{Cost per run, mean over three seeds. GPU dollars are training seconds times Modal's listed rate (L4 \$0.000222, T4 \$0.000164 per second, modal.com/pricing, read 30 November 2026), without CPU, memory, start-up or scoring; the 32 decoder jobs were billed \$3.87 in all. Passes: forward passes per prediction, symmetrized in parentheses. The systems ran on different GPUs, so the times are not a speed comparison. The encoder's parameter count is from loading \texttt{microsoft/deberta-v3-base} with a four-way head on a CPU.}
+\label{tab:cost}
+\end{table*}
+% run_costs.csv (decoder); experiments/2026-09-29-deberta-base-track1/runs/seed*.json (141.0, 139.9, 140.4 s)
+
+\FloatBarrier
+\section{Error Analysis Details}
+\label{app:errors}
+
+This appendix continues \cref{sec:errors}, and \cref{fig:error-rates} draws the rates of \cref{tab:error-rates}. For the proposed system, granularity errors affect \resms{0.036}{0.006} of the 554 related instances, and of the 277 reversible pairs a mean of 12 are consistent but wrong and 24 are inconsistent with both directions wrong. Its error rate is \resms{0.124}{0.018} on the 97 instances with a numeral or quantifier and \resms{0.065}{0.019} on the 186 where one phrase contains the other. It errs on \resms{0.069}{0.004} of the 282 instances where the length cue agrees with the label and on \resms{0.230}{0.016} of the 368 where the cue is uninformative, and on \resms{0.060}{0.015} of the 67 instances whose two phrases occur in training against \resms{0.214}{0.017} of the 387 where neither does. These differences are descriptive.
+
+Against symmetrized $\lambda=0$, symmetrized $\lambda=2$ corrects a mean of \resms{12.3}{5.8} instances per seed and introduces \resms{10.3}{1.5}; against its own single pass it corrects \resms{26.0}{2.6} and introduces \resms{15.7}{2.1}. Without reversed negatives, symmetrized $\lambda=2$ answers \NO{} on 16 reversible pairs rather than 24, and gets 55 rather than 70.7 of the 106 gold negatives right.
+
+In the ambiguity sample the first set of ratings has 7 clearly right, 29 arguable and 4 likely wrong, and the second has 12, 22 and 6. The sets agree on 29 items (0.725), with a linearly weighted kappa of 0.53 and a bootstrap interval of 0.27 to 0.75, which is too narrow because the 40 items come from 34 source pairs. Both sets rate three items likely wrong, among them \emph{Nigeria lawmaker} / \emph{Nigerian MP}, labelled \NO{}.
+
+\begin{figure*}[!h]
+\centering
+\includegraphics[width=0.8\textwidth]{error-f5-error-rates.pdf}
 \caption{Error rates by eligible gold instances and data factors, mean and sample standard deviation over three seeds. The token-based factor groups overlap. LoRA results use symmetrized decoding.}
 \label{fig:error-rates}
 \end{figure*}

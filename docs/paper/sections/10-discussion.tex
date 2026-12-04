@@ -1,29 +1,22 @@
 \section{Discussion and Limitations}
 \label{sec:discussion}
 
-\paragraph{Strongest finding.} Averaging the two orders raises \HardCons{} on every system tested for it: \resms{+0.071}{0.012} for the proposed system, \resms{+0.085}{0.004} at $\lambda = 0$, $+0.296$ zero-shot (one run) and \resms{+0.023}{0.009} for the encoder, all shown (\cref{tab:ablations}). It needs no training. Weighted F1 does not move with it in a way our rule can show, except zero-shot, so most of the gain is in pairs that were right in one order (\cref{fig:pairs}).
+Averaging the two orders is the strongest result. It raises \HardCons{} on every system we applied it to, the encoder included, and each of those gains is shown (\cref{tab:ablations}). It needs no training. Weighted F1 is not shown to move with it for the trained systems, so most of the gain is in pairs that were right in one order (\cref{fig:pairs}). LoRA adaptation is the larger effect in absolute terms, 0.549 weighted F1 over the untrained decoder. The training loss is not shown to add to either.
 
-\paragraph{Which choices mattered.} LoRA adaptation is the largest effect, 0.549 weighted F1 over zero-shot. Symmetrized decoding is next, on \HardCons{}. The training loss is not shown to add to either: no difference between $\lambda = 2$ and $\lambda = 0$ is shown in the single-pass comparison of \cref{tab:ablations}. Writing the answers as words hurts the untrained model under symmetrized decoding and is not shown to change the trained one.
+Three results went against our expectations. H6 is contradicted and H7 is not supported (\cref{sec:ablations}), and the decoder's lead over the encoder is not shown. The label-word variant, an ablation, has the highest weighted F1 of the trained systems on the development set (0.854 symmetrized). Choosing it after seeing that score would be selection on our test data, so the proposed system stays as fixed.
 
-\paragraph{Negative and unexpected results.} H6 is contradicted under its fixed criterion and H7 is not supported. The decoder's lead over the encoder is not shown. Leaving out the reversed negatives lowers \NO{} F1 (shown at $\lambda = 0$, single pass) while \HardCons{} rises (shown only at $\lambda = 0$, symmetrized). The label-word variant, an ablation, has the highest development weighted F1 of the trained systems (0.854 symmetrized). Choosing it after seeing that would be selection on our test set, so the proposed system stays as fixed.
+These are measurements. We offer three explanations for them, and none is tested. Training on both orders may already teach most of the reversal rule, which leaves the consistency term little to do. Averaging may help because the more confident order is more often right. The runs without reversed negatives answer \NO{} less often, which could produce both their lower \NO{} F1 and their higher \HardCons{}.
 
-\paragraph{Observation and explanation.} The preceding paragraphs are measurements. We offer three explanations, none of them tested. Training on both orders may already teach most of the rule, which leaves the consistency term little to do. Averaging may help because the more confident order is more often right. The runs without reversed negatives answer \NO{} less often, which could produce both the lower \NO{} F1 and the higher \HardCons{}.
+The errors that remain are about whether a relation holds at all. Direction, the property the task is named for, is close to solved once the model is trained, while a third of the gold negatives still receive a relation (\cref{tab:error-rates}).
 
-\paragraph{What the errors add.} The error analysis (\cref{sec:errors}) locates what is left. For the proposed system a gold negative receives a relation in \resms{0.333}{0.014} of the 106 negative instances, against a missed relation in \resms{0.087}{0.011} of the 554 related ones and a direction flip in 0.011 of the 380 directional ones (\cref{tab:error-rates}). Direction, the property the task is named for, is close to solved once the model is trained; deciding whether any relation holds is not. The encoder makes about twice as many granularity errors as the decoder (\resms{0.079}{0.008} against \resms{0.036}{0.006}) and is close to it elsewhere. The proposed system errs on 0.069 of the instances where the length cue agrees with the label and on 0.230 where the cue is uninformative, so part of its accuracy still follows a surface cue.
-
-\paragraph{Limitations.}
+The work has five main limitations.
 \begin{itemize}
 \setlength{\itemsep}{1pt}
 \setlength{\parskip}{0pt}
 \item The development set doubles as the test set. Nothing was chosen on it, but there is no second set to confirm a result.
-\item There are 277 reversible pairs, so one pair moves a consistency score by 0.0036, and three seeds.
-\item English only; 22\% of development phrases (155 of 712) also occur in train, and both main systems score higher on those pairs (\cref{sec:results-robustness}).
+\item There are 277 reversible pairs and three seeds, so one pair moves a consistency score by 0.0036.
+\item The data are English only, and 22\% of the development phrases also occur in the training file. Both main systems score higher on those pairs (\cref{sec:results-robustness}).
 \item $\Rev(\NO) = \NO$ is our assumption. The ablation that removes it also removes training inputs, so it does not isolate the assumption.
-\item One decoder family, at two sizes, and one encoder.
-\item The 82 verdicts carry no correction for multiple comparisons; some comparisons are counted in two tables.
-\item $\lambda = 2$ is the edge of the grid and weakly determined: the validation means differ by 0.008, less than the spread across seeds.
-\item Class weighting was not run, although the condition for it was met (deviation D10, \cref{app:deviations}).
-\item Compute and time limited the runs to one GPU type, three seeds and one learning-rate setting. The encoder ran on a different GPU.
+\item We test one decoder family, at two sizes, and one encoder, on one GPU type and with one learning-rate setting.
 \end{itemize}
-
-\paragraph{Next steps.} Score the official test set when it is released on 10 January 2027, with the systems as fixed here. Test class weighting for \NO{}, the weakest label of every trained system. Extend the $\lambda$ grid above 2, and add seeds. Test label words as a pre-registered variant on data that did not suggest it.
+Three further limits are stated where they arise: the weakly determined choice of $\lambda$ (\cref{sec:setup-lambda}), the verdicts without a correction for their number (\cref{sec:results}), and the class weighting that was not run (\cref{app:deviations}).

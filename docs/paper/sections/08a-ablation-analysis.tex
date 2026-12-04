@@ -1,26 +1,60 @@
-% Written by M. Shaheer Saleh's task (issue #27). Every number comes from
-% experiments/2026-11-30-results-track1/tables/ablations.csv or hypotheses.csv unless a comment
-% names another file.
 \providecommand{\resms}[2]{#1\,{\scriptsize$\pm$#2}}
+% The two wide tables of Section 7.2 are declared here, so that they set at the top and the bottom
+% of the next page, where Sections 7.1.2 and 7.2 discuss them.
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Error category & Eligible $n$ & LoRA $\lambda=2$ & LoRA $\lambda=0$ & DeBERTa \\
+\midrule
+Direction flip & 380 & \resms{0.011}{0.000} & \resms{0.011}{0.000} & \resms{0.008}{0.000} \\
+Granularity & 554 & \resms{0.036}{0.006} & \resms{0.043}{0.006} & \resms{0.079}{0.008} \\
+Spurious relation & 106 & \resms{0.333}{0.014} & \resms{0.333}{0.029} & \resms{0.355}{0.030} \\
+Missed relation & 554 & \resms{0.087}{0.011} & \resms{0.083}{0.013} & \resms{0.079}{0.005} \\
+\midrule
+Numeral or quantifier & 97 & \resms{0.124}{0.018} & \resms{0.127}{0.012} & \resms{0.168}{0.006} \\
+Preposition difference & 229 & \resms{0.183}{0.008} & \resms{0.194}{0.013} & \resms{0.250}{0.015} \\
+One-word substitution & 139 & \resms{0.199}{0.011} & \resms{0.201}{0.014} & \resms{0.199}{0.027} \\
+Token containment & 186 & \resms{0.065}{0.019} & \resms{0.061}{0.006} & \resms{0.084}{0.014} \\
+\bottomrule
+\end{tabular}
+\caption{Error rates on eligible gold instances (top) and among rule-tagged instances (bottom). Mean and sample standard deviation over three seeds; LoRA uses symmetrized decoding. Factor groups overlap.}
+\label{tab:error-rates}
+\end{table*}
+
+\begin{table*}[b]
+\centering
+\small
+\begin{tabular}{@{}N{0.12\textwidth}N{0.20\textwidth}N{0.20\textwidth}N{0.12\textwidth}N{0.10\textwidth}N{0.17\textwidth}@{}}
+\toprule
+Error type & Phrase 1 & Phrase 2 & Gold & Predicted & What differs \\
+\midrule
+Direction flip & People & Several people & \BW{} & \FW{} & a quantifier \\
+Granularity & A beagle & the dog of the beagle breed & \EQ{} & \BW{} & a longer paraphrase \\
+Spurious relation & Southern Italy Coach Crash & in Italy coach crash & \NO{} & \FW{} & a narrower place, a preposition \\
+Missed relation & inside and black and white furry enclosure & inside a cow-schemed , fur-covered dome & \BW{} & \NO{} & rare words in a paraphrase \\
+\bottomrule
+\end{tabular}
+\caption{One error of the proposed system (seed 13) for each confusion type: the first example of each type in a seeded random draw of errors made with all three seeds. Phrases are as released.}
+\label{tab:error-examples}
+\end{table*}
+
 \subsection{Ablation Analysis}
 \label{sec:ablations}
 
-Each ablation of the plan is compared with the system it changes, matched by seed, on the deciding metric fixed before the runs (\cref{tab:hypotheses}). \Cref{tab:ablations} gives the deciding rows; the full table, with every metric, both decodings, the three intervals and the McNemar tests, is \texttt{tables/\allowbreak{}ablations.csv}.
+Each ablation is compared with the system it changes, matched by seed, on the deciding metric fixed before the runs (\cref{tab:hypotheses}). \Cref{tab:ablations} in \cref{app:ablations} gives every comparison with its three intervals and its verdict.
 
-\paragraph{The hypotheses against the results.} H4 is supported: untrained, the decoder is lower than the encoder by 0.539 weighted F1, 0.733 \SoftCons{} and 0.723 \HardCons{}, each shown. H5 is supported on both parts: LoRA at $\lambda = 0$ recovers a share of 0.997, 1.031 and 1.027 of the weighted F1 gap on seeds 13, 42 and 1234, every one above the 0.5 criterion, and its single-pass \SoftCons{} stays below the encoder's (\resms{$-$0.075}{0.015}, shown lower). H6 fails its criterion. The consistency term at the chosen weight raises single-pass \SoftCons{} by 0.016 on average, but all three intervals include zero (the lower bound for seed 42 is exactly 0), so the rise is not shown; weighted F1 is non-inferior. H7 is not supported as stated: symmetrized decoding raises \HardCons{} (shown) and \SoftCons{} (shown) for the proposed system, but its weighted F1 gain of 0.016 is not shown. % tables/hypotheses.csv
+\subsubsection{The hypotheses against the results}
 
-\paragraph{What helps, weakly or not at all.} Task adaptation is the one large effect (ablation 1). Symmetrized decoding helps consistently: \HardCons{} rises on every seed for $\lambda = 0$, $\lambda = 2$, the untrained model and the encoder, and weighted F1 is never shown lower. Its weighted F1 gain is weak, positive in mean but separated from zero on one seed of three for the trained decoders. The consistency term helps at most weakly: its mean differences point the right way on \SoftCons{} and \HardCons{} (+0.016 and +0.018), but none is shown. Removing the reversed negatives lowers \NO{} F1, shown at $\lambda = 0$ single pass and with every mean between $-0.050$ and $-0.078$, so the assumption $\Rev(\NO) = \NO$ in training does what the plan expected for that label. The same runs, however, are higher on \HardCons{} by 0.025 to 0.039 (shown only at $\lambda = 0$ symmetrized, \resms{+0.028}{0.002}), because they answer \NO{} less often (84.3 to 87.0 predictions against 114.7 to 119.7) and so lose fewer reversible pairs to it. % tables/secondary.csv
-Label words leave the trained system unchanged within the margin and hurt the untrained one, and the size interaction is not shown in either direction and not equivalent: its intervals are 0.045 to 0.089 wide, too wide to say whether the components depend on size.
+H4 is supported. Untrained, the decoder is lower than the encoder by 0.539 weighted F1, 0.733 \SoftCons{} and 0.723 \HardCons{}, and each difference is shown. H5 is supported on both parts. LoRA at $\lambda = 0$ recovers a share of 0.997, 1.031 and 1.027 of the weighted F1 gap on seeds 13, 42 and 1234, each above the criterion of 0.5, and its single-pass \SoftCons{} stays below the encoder's (\resms{$-$0.075}{0.015}, shown lower). % tables/hypotheses.csv
 
-\paragraph{Interactions.} The consistency term does not matter less once decoding is symmetrized, because it did not separate from zero before symmetrization either. The differences between $\lambda = 2$ and $\lambda = 0$ are +0.016 \SoftCons{} single and $-0.004$ symmetrized, and +0.018 \HardCons{} single and +0.004 symmetrized: symmetrization brings the two systems closer together. % tables/main_results.csv
-The label-format interaction is the one interaction that is shown: under symmetrized decoding, writing labels as words costs the untrained model 0.120 more weighted F1 than it costs the trained one, so the format matters before adaptation and not after it.
+H6 fails its criterion. The consistency term at the chosen weight raises single-pass \SoftCons{} by 0.016 on average, but all three intervals include zero (the lower bound for seed 42 is exactly 0), so the rise is not shown. Weighted F1 is non-inferior. H7 is not supported as stated. Symmetrized decoding raises \HardCons{} and \SoftCons{} for the proposed system, both shown, but its weighted F1 gain of 0.016 is not shown.
 
-\paragraph{Real effects and other explanations.} Three checks separate the effects above from noise and confounds.
-\begin{itemize}
-\setlength{\itemsep}{1pt}
-\setlength{\parskip}{0pt}
-\item \emph{Seed variance.} The rule requires every seed's interval to exclude zero and the mean to exceed the standard deviation of the per-seed differences. The decoding gain passes on every system; the consistency term does not pass on any metric.
-\item \emph{Epoch selection.} Every run kept the epoch with the best validation weighted F1, and the kept epochs differ between systems (all three seeds kept epoch 3 at $\lambda = 2$, against 3, 3 and 2 at $\lambda = 0$). Part of any difference between two trained systems can therefore come from training length rather than from the component. Symmetrized decoding is free of this, because both decodings come from the same kept checkpoint. % experiments/2026-11-25-decoder-final-track1/tables/validation_grid.csv
-\item \emph{Data coverage.} Removing the reversed negatives also removes their reverse cross-entropy terms, so the model sees fewer \NO{} training signals; the lower \NO{} F1 and the fewer \NO{} answers may come from that, not from the reversal assumption as such. The training file has a single real reversed negative, so it cannot test the assumption directly.
-\item \emph{Leakage.} On the 67 development instances whose two phrases both occur in training, every trained system scores near the ceiling, and the decoding gain there is +0.013 \HardCons{}, against +0.096 on the 387 instances with neither phrase seen. The decoding gain is therefore not an artefact of memorised phrases; it is largest where nothing was seen. % tables/subgroups.csv
-\end{itemize}
+\subsubsection{Components and interactions}
+
+Adapting the decoder is the one large effect. Symmetrized decoding helps consistently: \HardCons{} rises on every seed for every system we applied it to, while its weighted F1 gain is weak, separated from zero on one seed of three for the trained decoders. The consistency term helps weakly at most: its mean differences on \SoftCons{} and \HardCons{} are $+0.016$ and $+0.018$, and neither is shown. Symmetrized decoding brings $\lambda = 2$ and $\lambda = 0$ closer together.
+
+Removing the reversed negatives lowers \NO{} F1, by $0.050$ to $0.078$ in every comparison, and the drop is shown at $\lambda = 0$ in a single pass. The same runs are higher on \HardCons{}, because they answer \NO{} less often (84.3 to 87.0 predictions against 114.7 to 119.7) and so lose fewer reversible pairs to that answer.
+
+Label words matter only for the untrained model: the label-format interaction, 0.120 weighted F1 under symmetrized decoding, is the one interaction that is shown. The size interaction is too uncertain to read, with intervals 0.045 to 0.089 wide. The decoding gain also passes the four checks of \cref{sec:results-robustness}, and \cref{app:ablation-details} gives every number.

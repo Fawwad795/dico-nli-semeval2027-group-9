@@ -116,4 +116,4 @@ Every item above is on `main` or in the final-assembly pull request. Four items 
 - **Fallback recording or screenshots.** `demo/` holds the full terminal output of four live runs on the final adapter, each rendered as an image, and a replay transcript. No screen recording was made.
 - **Presentation.** The date and slot length were not confirmed with the professor, and no timed team dry run was held. The slides assume 7 to 8 minutes.
 
-The paper is `SemEval_Task2_DiCo_NLI_Group_9_Assignment_3.pdf` in this folder (12 pages of main text, then references and appendices), built from `docs/paper/`.
+The paper is `SemEval_Task2_DiCo_NLI_Group_9_Assignment_3.pdf` in this folder (ten pages of main text, the references on page 11, then one-column appendices), built from `docs/paper/`.

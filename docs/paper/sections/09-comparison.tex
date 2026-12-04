@@ -1,8 +1,3 @@
-\section{Comparison with Relevant Work}
-\label{sec:comparison}
-
-\Cref{tab:comparison} classes each comparison. \emph{Direct} means the same training file, development set, data commit and scorer. \emph{Approximate} means that the direction of a finding can be compared and the numbers cannot. The official test set is not released yet, so every score of ours is a local run of the official scorer on development data and none is an official result.
-
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -18,7 +13,7 @@ Both + logistic regression & direct & 0.596 & 0.747 & 0.570 & cue and TF-IDF fea
 DeBERTa-v3-base, single & direct & 0.807 & 0.877 & 0.810 & same seeds and validation splits, so matched by seed; trained on a different GPU \\
 Qwen2.5-1.5B zero-shot, single & direct & 0.267 & 0.144 & 0.087 & no training \\
 LoRA, $\lambda = 0$, symmetrized & direct & 0.836 & 0.917 & 0.866 & no consistency term \\
-LoRA, $\lambda = 2$, symmetrized (proposed) & --- & 0.839 & 0.913 & 0.870 & the reference of this table \\
+LoRA, $\lambda = 2$, symmetrized (proposed) & reference & 0.839 & 0.913 & 0.870 & the system every other row is compared with \\
 \addlinespace
 Pilot study, DeBERTa-v3-base & approximate & 0.75 & 0.84 & 0.79 & different label set and split, tuned settings; its coherence values are on phrases unseen in training \\
 Pilot study, OPT-125M & not comparable & 0.61 & 0.65 & 0.58 & as above, and a different model; only the qualitative finding is tested \\
@@ -26,10 +21,15 @@ SemEval-2027 Task 2 leaderboard & not available & & & & official test set releas
 Swapping \citep{wang-sun-xing-2019-swap}; logic losses \citep{li-etal-2019-logic} & not comparable & & & & other data and label sets; cited for the method \\
 \bottomrule
 \end{tabular}
-\caption{Comparison classes. Our rows are development means (three seeds where trained), from \texttt{main\_results.csv} of \texttt{experiments/\allowbreak 2026-11-30-results-track1/tables}; spreads are in \cref{tab:main}. Pilot rows are from \citet{apaolaza-larraya-etal-2026-assessing}.}
+\caption{Comparison classes. Our rows are means on the development set, over three seeds where a system is trained; \cref{tab:main} gives the spreads. Pilot rows are from \citet{apaolaza-larraya-etal-2026-assessing}.}
 \label{tab:comparison}
 \end{table*}
 
-\paragraph{Against published findings.} The pilot study found decoders the least coherent family. Our untrained decoder and the single-pass LoRA decoder agree with that direction: at $\lambda = 0$ the single-pass \SoftCons{} is shown lower than the encoder's (\cref{tab:rq}). Symmetrized, the proposed system's \SoftCons{} and \HardCons{} means are above the single-pass encoder's, with both differences not shown. Given the same second look at each pair, the encoder also rises, to 0.918 and 0.833.
+\section{Comparison with Relevant Work}
+\label{sec:comparison}
 
-\paragraph{Trade-offs.} The proposed system's mean is 0.032 weighted F1 and 0.060 \HardCons{} above the encoder's, neither difference shown, for about 4.5 times the GPU dollars per run in \cref{tab:cost} and a second forward pass. It trains 4.36M parameters against 184.4M, although it keeps a frozen backbone of about 1.5 billion in memory. The second pass buys \resms{+0.071}{0.012} \HardCons{}, shown, and \resms{+0.016}{0.007} weighted F1, not shown; on the encoder the twin-only version gains \resms{+0.023}{0.009} \HardCons{}. Halving the passes or shrinking the backbone to 0.5B cuts cost, at lower scores. None of these systems explains its answer: the probabilities can be inspected, and the decoder's prompt can be read, but neither is an explanation of the decision.
+\Cref{tab:comparison} classes each comparison. \emph{Direct} means the same training file, development set, data commit and scorer. \emph{Approximate} means that the direction of a finding can be compared and the numbers cannot. The official test set is not released yet, so every score of ours is a local run of the official scorer on the development set, and none is an official result.
+
+The pilot study found decoders the least coherent family. Our untrained decoder and the single-pass LoRA decoder agree with that direction: at $\lambda = 0$ the single-pass \SoftCons{} is shown lower than the encoder's (\cref{tab:rq}). Symmetrized, the proposed system's \SoftCons{} and \HardCons{} means are above the single-pass encoder's, with both differences not shown. Given the same second look at each pair, the encoder also rises, to 0.918 and 0.833.
+
+The proposed system's mean is 0.032 weighted F1 and 0.060 \HardCons{} above the encoder's, neither difference shown, for about 4.5 times the GPU dollars per run in \cref{tab:cost} and a second forward pass. It trains 4.36M parameters against 184.4M, although it keeps a frozen backbone of about 1.5 billion in memory. The second pass buys \resms{+0.071}{0.012} \HardCons{}, shown, and \resms{+0.016}{0.007} weighted F1, not shown; on the encoder the twin-only version gains \resms{+0.023}{0.009} \HardCons{}. Halving the passes or shrinking the backbone to 0.5B cuts cost, at lower scores. None of these systems explains its answer: the probabilities can be inspected, and the decoder's prompt can be read, but neither is an explanation of the decision.
