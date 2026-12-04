@@ -85,7 +85,14 @@ Expected: about 20 to 30 s. The notebook asserts that the 84 prediction sets it 
 
 ### 8. Error analysis
 
-`notebooks/assignment-3/04_*` (Ahmad's error categories, rates, seeded examples and demo cases) runs after notebook 03 in the same way. It lands with its own pull request; this README is updated with its expected output then.
+```
+PYTHONIOENCODING=utf-8 uv run jupyter execute notebooks/assignment-3/04_error_analysis.ipynb
+```
+
+Expected: the notebook reads the final predictions of step 5 and the DeBERTa predictions, and rewrites the tables of `experiments/2026-12-03-error-analysis-final-track1/`: `error_table.csv` (one row per development instance), `category_rates.csv` and its per-seed copy, `changed_errors.csv`, `negative_counts.csv`, `stable_errors.csv`, the seeded `examples.csv` and `demo_cases.csv`, and the figure `figures/f5_error_rates.pdf`. The tables must be identical to the committed ones. Two things to know:
+
+- The notebook refuses to overwrite a judge file that already holds judgments (`tables/ambiguity_sample_*.csv`), so the human ratings of the ambiguity sample are never regenerated. The agreement between the two judges is computed by `dico_nli.errors.agreement_from_files`; the folder's own `README.md` gives the call.
+- The error-category word lists were written after the final predictions existed (deviation D11 in the paper's appendix), so this step reproduces the analysis and is not evidence that the categories were fixed in advance.
 
 ### 9. The paper
 

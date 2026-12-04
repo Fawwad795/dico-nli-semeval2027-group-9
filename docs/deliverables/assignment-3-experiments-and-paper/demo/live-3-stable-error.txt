@@ -1,0 +1,31 @@
+LIVE MODE. Running a saved checkpoint: artifacts\decoder-final-track1\2026-11-25-decoder-final-wave-a\qwen2.5-1.5b-lora-lambda2-seed13\adapter on CPU.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   6%|▌         | 20/338 [00:00<00:02, 118.64it/s]Loading weights:   9%|▉         | 32/338 [00:00<00:02, 106.31it/s]Loading weights:  13%|█▎        | 43/338 [00:00<00:04, 63.96it/s] Loading weights:  15%|█▌        | 51/338 [00:00<00:05, 47.93it/s]Loading weights:  17%|█▋        | 58/338 [00:01<00:06, 40.31it/s]Loading weights:  20%|██        | 69/338 [00:01<00:05, 51.51it/s]Loading weights:  22%|██▏       | 76/338 [00:01<00:05, 47.51it/s]Loading weights:  25%|██▍       | 83/338 [00:01<00:04, 51.61it/s]Loading weights:  26%|██▋       | 89/338 [00:01<00:05, 42.99it/s]Loading weights:  28%|██▊       | 95/338 [00:01<00:06, 36.97it/s]Loading weights:  32%|███▏      | 107/338 [00:02<00:06, 37.65it/s]Loading weights:  35%|███▍      | 118/338 [00:02<00:04, 47.31it/s]Loading weights:  37%|███▋      | 124/338 [00:02<00:05, 38.77it/s]Loading weights:  39%|███▉      | 131/338 [00:02<00:05, 35.01it/s]Loading weights:  42%|████▏     | 142/338 [00:03<00:04, 45.18it/s]Loading weights:  44%|████▍     | 148/338 [00:03<00:04, 40.27it/s]Loading weights:  45%|████▌     | 153/338 [00:03<00:05, 33.39it/s]Loading weights:  49%|████▉     | 166/338 [00:03<00:04, 40.62it/s]Loading weights:  51%|█████     | 171/338 [00:03<00:04, 39.52it/s]Loading weights:  53%|█████▎    | 179/338 [00:04<00:04, 35.17it/s]Loading weights:  56%|█████▌    | 189/338 [00:04<00:03, 38.90it/s]Loading weights:  57%|█████▋    | 194/338 [00:04<00:04, 33.68it/s]Loading weights:  60%|██████    | 203/338 [00:04<00:03, 39.18it/s]Loading weights:  62%|██████▏   | 208/338 [00:05<00:04, 27.59it/s]Loading weights:  64%|██████▍   | 217/338 [00:05<00:03, 30.74it/s]Loading weights:  67%|██████▋   | 227/338 [00:05<00:03, 29.52it/s]Loading weights:  69%|██████▉   | 234/338 [00:05<00:03, 34.61it/s]Loading weights:  71%|███████   | 239/338 [00:06<00:03, 28.11it/s]Loading weights:  73%|███████▎  | 247/338 [00:06<00:02, 35.57it/s]Loading weights:  75%|███████▍  | 252/338 [00:06<00:02, 28.93it/s]Loading weights:  78%|███████▊  | 262/338 [00:06<00:02, 37.25it/s]Loading weights:  79%|███████▉  | 267/338 [00:06<00:02, 29.63it/s]Loading weights:  81%|████████▏ | 275/338 [00:07<00:01, 33.68it/s]Loading weights:  83%|████████▎ | 280/338 [00:07<00:01, 33.51it/s]Loading weights:  85%|████████▍ | 287/338 [00:07<00:01, 27.45it/s]Loading weights:  88%|████████▊ | 297/338 [00:07<00:01, 35.89it/s]Loading weights:  89%|████████▉ | 302/338 [00:07<00:01, 31.36it/s]Loading weights:  92%|█████████▏| 311/338 [00:08<00:00, 30.51it/s]Loading weights:  96%|█████████▌| 323/338 [00:08<00:00, 39.64it/s]Loading weights:  97%|█████████▋| 328/338 [00:08<00:00, 33.88it/s]Loading weights: 100%|██████████| 338/338 [00:08<00:00, 38.78it/s]
+
+Prompt for order 1,2:
+<|im_start|>system
+You classify the semantic relation between two short phrases.<|im_end|>
+<|im_start|>user
+Phrase 1: Nigeria lawmaker
+Phrase 2: Nigerian MP
+
+Which relation holds?
+A. Equivalence: the two phrases mean the same.
+B. Forward entailment: Phrase 1 is more specific, so it entails Phrase 2.
+C. Backward entailment: Phrase 2 is more specific, so it entails Phrase 1.
+D. Other: neither phrase entails the other.
+
+Answer with one letter.<|im_end|>
+<|im_start|>assistant
+
+
+  label                  order 1,2  order 2,1  symmetrized
+  EQUIVALENCE                0.999      0.984        0.992
+  FORWARD_ENTAILMENT         0.000      0.002        0.000
+  BACKWARD_ENTAILMENT        0.000      0.001        0.001
+  NEGATIVE_OTHER             0.001      0.014        0.007
+  single pass  (1,2) EQUIVALENCE; (2,1) EQUIVALENCE
+    official scorer, if this is a reversible pair: consistent
+  symmetrized  (1,2) EQUIVALENCE; (2,1) EQUIVALENCE
+    official scorer, if this is a reversible pair: consistent
+
+  Time from start to answer, imports and model load included: 52.3 s

@@ -1,0 +1,61 @@
+REPLAY MODE. Committed development predictions of qwen2.5-1.5b-lora-lambda2-seed13; no model is loaded.
+
+dico_phrasis_0000493__en-en__flipped
+  phrase 1: on the brown horse
+  phrase 2: a horse
+  gold (1,2): FORWARD_ENTAILMENT
+
+  label                  order 1,2  order 2,1  symmetrized
+  EQUIVALENCE                0.000      0.000        0.000
+  FORWARD_ENTAILMENT         0.999      0.000        0.996
+  BACKWARD_ENTAILMENT        0.000      0.994        0.000
+  NEGATIVE_OTHER             0.001      0.005        0.003
+  single pass  (1,2) FORWARD_ENTAILMENT; (2,1) BACKWARD_ENTAILMENT
+    official scorer: consistent
+  symmetrized  (1,2) FORWARD_ENTAILMENT; (2,1) BACKWARD_ENTAILMENT
+    official scorer: consistent
+
+dico_phrasis_0000568__en-en__flipped
+  phrase 1: A red and white double decker bus is parked
+  phrase 2: Parked white double decker bus
+  gold (1,2): FORWARD_ENTAILMENT
+
+  label                  order 1,2  order 2,1  symmetrized
+  EQUIVALENCE                0.001      0.003        0.002
+  FORWARD_ENTAILMENT         0.975      0.081        0.512
+  BACKWARD_ENTAILMENT        0.001      0.049        0.041
+  NEGATIVE_OTHER             0.023      0.868        0.445
+  single pass  (1,2) FORWARD_ENTAILMENT; (2,1) NEGATIVE_OTHER
+    official scorer: inconsistent
+  symmetrized  (1,2) FORWARD_ENTAILMENT; (2,1) BACKWARD_ENTAILMENT
+    official scorer: consistent
+
+dico_phrasis_0002933__en-en__original
+  phrase 1: Nigeria lawmaker
+  phrase 2: Nigerian MP
+  gold (1,2): NEGATIVE_OTHER
+
+  label                  order 1,2  order 2,1  symmetrized
+  EQUIVALENCE                0.999      0.983        0.991
+  FORWARD_ENTAILMENT         0.000      0.002        0.000
+  BACKWARD_ENTAILMENT        0.000      0.001        0.001
+  NEGATIVE_OTHER             0.000      0.014        0.007
+  single pass  (1,2) EQUIVALENCE; (2,1) EQUIVALENCE
+    official scorer: not scored for consistency (gold is NEGATIVE_OTHER)
+  symmetrized  (1,2) EQUIVALENCE; (2,1) EQUIVALENCE
+    official scorer: not scored for consistency (gold is NEGATIVE_OTHER)
+
+dico_phrasis_0001300__en-en__flipped
+  phrase 1: is lying
+  phrase 2: laying
+  gold (1,2): EQUIVALENCE
+
+  label                  order 1,2  order 2,1  symmetrized
+  EQUIVALENCE                0.001      0.701        0.351
+  FORWARD_ENTAILMENT         0.001      0.004        0.002
+  BACKWARD_ENTAILMENT        0.001      0.003        0.002
+  NEGATIVE_OTHER             0.997      0.292        0.645
+  single pass  (1,2) NEGATIVE_OTHER; (2,1) EQUIVALENCE
+    official scorer: inconsistent
+  symmetrized  (1,2) NEGATIVE_OTHER; (2,1) NEGATIVE_OTHER
+    official scorer: inconsistent (NEGATIVE_OTHER in both orders)

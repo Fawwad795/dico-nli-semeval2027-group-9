@@ -9,6 +9,8 @@
 
 \paragraph{Observation and explanation.} The preceding paragraphs are measurements. We offer three explanations, none of them tested. Training on both orders may already teach most of the rule, which leaves the consistency term little to do. Averaging may help because the more confident order is more often right. The runs without reversed negatives answer \NO{} less often, which could produce both the lower \NO{} F1 and the higher \HardCons{}.
 
+\paragraph{What the errors add.} The error analysis (\cref{sec:errors}) locates what is left. For the proposed system a gold negative receives a relation in \resms{0.333}{0.014} of the 106 negative instances, against a missed relation in \resms{0.087}{0.011} of the 554 related ones and a direction flip in 0.011 of the 380 directional ones (\cref{tab:error-rates}). Direction, the property the task is named for, is close to solved once the model is trained; deciding whether any relation holds is not. The encoder makes about twice as many granularity errors as the decoder (\resms{0.079}{0.008} against \resms{0.036}{0.006}) and is close to it elsewhere. The proposed system errs on 0.069 of the instances where the length cue agrees with the label and on 0.230 where the cue is uninformative, so part of its accuracy still follows a surface cue.
+
 \paragraph{Limitations.}
 \begin{itemize}
 \setlength{\itemsep}{1pt}

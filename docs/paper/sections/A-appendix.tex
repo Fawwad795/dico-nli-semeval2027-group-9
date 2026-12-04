@@ -32,6 +32,8 @@ D8 & Subgroup slices report classification metrics only, because a slice could s
 D9 & A difference smaller than the spread across seeds counts as no difference; the spread was not defined. & The spread is the sample standard deviation of the matched per-seed differences. A margin of 0.02 defines ``non-inferior'' and ``equivalent''. The two interaction comparisons use one bootstrap over four prediction sets. & Three hypotheses could not be decided without these definitions. \\
 \addlinespace
 D10 & If the F1 of \NO{} falls clearly below the other labels, class weighting becomes a candidate ablation. & Not run, although the condition was met on the first trained seed (\NO{} F1 0.632 against 0.819 to 0.887 for the other labels). & Class weighting changes the objective whose consistency effect is under study, and no hypothesis covers it. The run without reversed negatives, the counts of \NO{} answers and the error analysis study that label instead. \\
+\addlinespace
+D11 & The error-category rules and their word lists are committed before the final runs. & The category families were fixed in the plan before the runs. The exact word lists and their code were written on 3 December 2026, after the final predictions existed. & The implementation was not finished in time. The tags are therefore retrospective, and \cref{sec:errors} says so. The examples and demo cases are seeded random draws, not hand-picked. \\
 \bottomrule
 \end{tabular}
 \caption{Deviations from the protocol fixed before the final runs.}
@@ -42,3 +44,15 @@ D10 & If the F1 of \NO{} falls clearly below the other labels, class weighting b
 \label{app:runs}
 
 Every reported number traces to a file in the project repository. The folder \nolinkurl{experiments/2026-11-25-decoder-final-track1/} holds, for each of the 32 jobs, the single-pass and symmetrized predictions in the official format with the scorer's output, the validation and development probabilities in both orders, and a run record with the configuration, the per-epoch history, the kept epoch, the measured seconds and memory, the library versions and the identity of the code. It also holds the two job lists, the logs of both launches, the file that records the choice of $\lambda$, and the billing figures.
+
+\section{Training Curves}
+\label{app:curves}
+
+\Cref{fig:curves} shows the validation weighted F1 of every trained run after each epoch. A star marks the epoch each run kept, the one with the highest validation weighted F1.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{results-f6-training-curves}
+\caption{Validation weighted F1 per epoch for every trained run, by seed; a star marks the kept epoch. Source: \texttt{tables/training\_history.csv} in the final-runs folder.}
+\label{fig:curves}
+\end{figure*}

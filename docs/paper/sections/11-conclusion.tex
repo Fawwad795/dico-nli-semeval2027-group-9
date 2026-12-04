@@ -1,5 +1,10 @@
-% Placeholder. Syed Fawwad Ahmed replaces this file; keep the heading and the label.
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
 
-\emph{Written by Syed Fawwad Ahmed; arrives with their pull request.}
+We asked whether a small decoder adapted with LoRA can reach a fine-tuned encoder on DiCo-NLI, and whether enforcing the reversal rule improves correctness or only self-consistency. The runs give a narrower answer than we proposed.
+
+Adaptation is what matters most. Without training, the decoder is far below the encoder on all three official scores; LoRA with cross-entropy on both orders recovers the whole weighted F1 gap, while its single-pass \SoftCons{} stays below the encoder's (\cref{sec:results}). Averaging the two orders at inference is the component that moves consistency: it raises \HardCons{} for every system we applied it to, the encoder included, and it needs no training (\cref{sec:ablations}). Its effect on weighted F1 is not shown, so the hypothesis that it raises both fails as stated. The training-time consistency loss, the part of the method we expected most from, is not shown to change any score at the chosen weight. The proposed system's mean scores are above the encoder's (weighted F1 0.839 against 0.807, \HardCons{} 0.870 against 0.810), but our rule does not show the difference, because one of three seeds does not separate the two.
+
+The errors that remain are mostly about negative pairs. A third of the gold negatives receive a relation, and a negative answer on a reversible pair is what keeps the consistency of averaged predictions below 1 (\cref{sec:errors}).
+
+These conclusions rest on 660 development instances, 277 reversible pairs and three seeds, in one language. Four steps follow from them. The first is to score the systems, as fixed here, on the official test set when it is released. The second is class weighting for the negative label, whose condition was met and which we did not run. The third is a wider grid for the consistency weight with more seeds, since the chosen value sits on the edge of ours. The fourth is to test the label-word prompt as a variant fixed in advance, because it scored highest on our test data and we could not adopt it without selecting on that data.
