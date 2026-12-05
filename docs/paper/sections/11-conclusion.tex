@@ -6,3 +6,6 @@ We asked whether a small decoder language model, adapted with low-rank adaptatio
 The answer is narrower than the one we proposed. Adaptation matters most: without training the decoder is far below the encoder, and low-rank adaptation closes the gap in label quality. Averaging the predictions for the two orders of a pair at inference is the component that improves consistency. It raises the share of pairs answered correctly in both orders for every system we applied it to, and it needs no training. The consistency loss used in training is not shown to change any score, and the decoder's lead over the encoder is not shown either. Negative pairs remain the main source of error.
 
 Future work follows from these limits: scoring the systems on the official test set, weighting the classes in favour of the negative label, searching a wider range of the consistency weight with more random seeds, and testing a prompt that answers in words as a variant fixed in advance.
+
+\section*{Acknowledgements}
+Claude models were used to draft the initial skeleton of this paper from the data we collected.

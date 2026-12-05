@@ -1,1 +1,1 @@
-Switch to the live script; this slide is the fallback. It runs a saved checkpoint, seed 13; the scores on other slides are three-seed means. (60 s)
+Run replay mode for this pair: uv run python scripts/demo/dico_demo.py replay dico_phrasis_0000568__en-en__flipped. One read contradicts itself; the average gets both orders right. A live run needs about a minute to load, and its recorded output is in the demo folder. (45 s)

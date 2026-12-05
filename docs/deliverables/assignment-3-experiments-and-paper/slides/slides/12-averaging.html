@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<title>Averaging gets more pairs fully right</title>
+<title>Averaging Gets More Pairs Fully Right</title>
 <link rel="stylesheet" href="/__pcv__/pcv.css">
 <link rel="stylesheet" href="/design-system/tokens.css">
 <link rel="stylesheet" href="/design-system/components/bundle.css">
@@ -16,7 +16,7 @@
 <script>
 const D = window.DicoSlides, h = React.createElement;
 ReactDOM.flushSync(() => ReactDOM.createRoot(document.getElementById('host')).render(
-  h(D.Slide, {"kicker": "What happened", "title": "Averaging gets more pairs fully right", "number": 12, "footer": "Group 9", source: h(D.SourceNote,{"path": "experiments/2026-11-30-results-track1/tables/main_results.csv", "seeds": "13, 42, 1234", "dataCommit": "588968e", "note": "verdicts: tables/ablations.csv"})}, h('div',{style:{display:'flex',flexDirection:'column',gap:'48px',alignItems:'flex-start',width:'100%'}},h(D.CompareBars,{"items": [{"label": "Ours, one read", "value": 0.799}, {"label": "Ours, averaged", "value": 0.87, "highlight": true}]}),h('div',{style:{display:'flex',gap:'24px',alignItems:'center',flexWrap:'wrap'}},h(D.VerdictTag,{"verdict": "shown-higher"},"shown, averaged higher"),h('span',{style:{font:'500 28px/1.35 var(--font-body)',color:'var(--ink-secondary)'}},"HardCons; \u00b1 0.014 and \u00b1 0.013")),h('div',{style:{display:'flex',gap:'24px',alignItems:'center',flexWrap:'wrap'}},h(D.VerdictTag,{"verdict": "not-shown"},"not shown"),h('span',{style:{font:'500 28px/1.35 var(--font-body)',color:'var(--ink-secondary)'}},"Weighted F1 gain from averaging"))))));
+  h(D.Slide, {"kicker": "What happened", "title": "Averaging Gets More Pairs Fully Right", "number": 10, "footer": "Group 9", source: h(D.SourceNote,{"path": "main_results.csv", "seeds": "13, 42, 1234", "dataCommit": "588968e", "note": "verdicts: ablations.csv"})}, h('div',{style:{display:'flex',flexDirection:'column',gap:'48px',alignItems:'flex-start',width:'100%'}},h(D.CompareBars,{"items": [{"label": "Ours, one read", "value": 0.799}, {"label": "Ours, averaged", "value": 0.87, "highlight": true}]}),h('div',{style:{display:'flex',gap:'24px',alignItems:'center',flexWrap:'wrap'}},h(D.VerdictTag,{"verdict": "shown-higher"},"shown, averaged higher"),h('span',{style:{font:'500 28px/1.35 var(--font-body)',color:'var(--ink-secondary)'}},"HardCons, one read and averaged; \u00b1 0.014 and \u00b1 0.013")),h('div',{style:{display:'flex',gap:'24px',alignItems:'center',flexWrap:'wrap'}},h(D.VerdictTag,{"verdict": "not-shown"},"not shown"),h('span',{style:{font:'500 28px/1.35 var(--font-body)',color:'var(--ink-secondary)'}},"Weighted F1, one read and averaged"))))));
 window.PCV_READY = document.fonts.ready;
 </script>
 </body>

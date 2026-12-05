@@ -1,15 +1,18 @@
 # Slides
 
-`same-words-flipped-order.pdf` and `.pptx`, 18 slides, built from `slides/*.html` with the `presentation-creator-validator` skill on the DiCo-NLI Slides design system (`design-system/`, imported unchanged). Every PPTX slide is one image: edit the HTML and rebuild. Speaker notes add up to about 9 minutes with the demo (8 without). The slot (7 to 8 minutes) and the date (21 December 2026) are assumptions; **the professor has not confirmed either**, and no timed run was made. Skip slides 8 and 11 to fit.
+`same-words-flipped-order.pdf` and `.pptx`: 16 slides for an 8-minute slot, built from `slides/*.html` on the DiCo-NLI Slides design system (`design-system/`). Each slide's speaker notes are in `slides/<slide>.notes.md`, with a time budget; together they come to 7 minutes, which leaves room for pauses within the slot. Every PPTX slide is a single image, so text is changed in the HTML and the deck is rebuilt; it cannot be edited in PowerPoint.
 
-Build: `uv run --group slides python .claude/skills/presentation-creator-validator/scripts/deck.py build docs/deliverables/assignment-3-experiments-and-paper/slides`
+## Order
 
-## Validation, and why each remaining major issue stays
+1. Title. 2 to 4: the task, the four labels and the length cue in the data. 5 and 6: why consistency alone misleads, and the research question. 7 and 8: the method and the experimental design. 9 to 13: results against the encoder, symmetrized decoding, the consistency loss, two ablations and the error categories. 14: limitations and next steps. 15: conclusion. 16: demo.
 
-No critical issue. The independent visual review (a fresh agent) covers this build. PowerPoint render-back was verified on 4 December 2026 on Windows with PowerPoint 16: the skill's `inspect-pptx` opened the committed PPTX in PowerPoint and exported all 18 slides, with no critical, major or minor finding, and the exported slides were looked at on a contact sheet.
+## Validation (5 December 2026)
 
-- **Slide 1, title wraps to two lines.** The design system allows two lines on the title slide.
-- **Slides 10, 12, 13, glyph fallback.** The design system's `VerdictTag` draws ○ and ▲, which Nunito does not contain. Component files were not overridden. To report to Fawwad.
-- **Slide 8, dense architecture figure.** Issue #29 asks to reuse it. Skip it when short of time.
+- No critical, major or minor finding from the automated checks, apart from the cover title wrapping to two lines, which the design system allows on the cover.
+- Every number on a slide occurs in a file listed under `sources` in `deck.json`: the results tables, the error-analysis rates and the committed probabilities of the demo case.
+- PowerPoint render-back: the PPTX opened in PowerPoint 16 and every exported slide matched the rendered image.
+- Visual review of every slide and the contact sheet, by the same session that edited the deck. Overall score 81.2 / 100, "ready with warnings".
 
-Not in the deck: Ahmad's error categories and seeded demo cases. The example pair is a separate seed-13 draw (see `brief.md`).
+## Demo
+
+Slide 16 shows the seeded demo case *A red and white double decker bus is parked* / *Parked white double decker bus*, from the committed probabilities of seed 13. In the talk, run replay mode on it (`scripts/demo/README.md`); a live run takes about a minute to load the model, and the recorded live output of the four seeded cases is in `../demo/`.

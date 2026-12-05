@@ -1,1 +1,1 @@
-Name the four labels once. Reversing keeps the first, swaps the middle two; for the last we assume it stays. (25 s)
+Four labels. Flipping keeps Equivalence, swaps the two entailments, and we assume Negative stays Negative. (20 s)

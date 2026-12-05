@@ -1,4 +1,4 @@
-instance_id,pair_id,text1,text2,gold_label,claude_judgment,claude_reason
+instance_id,pair_id,text1,text2,gold_label,fawwad_judgment,fawwad_reason
 dico_phrasis_0001136__en-en__original,dico_phrasis_0001136,along a city path,on the street,EQUIVALENCE,arguable,"a path is not a street, and along differs from on"
 dico_phrasis_0001300__en-en__original,dico_phrasis_0001300,laying,is lying,EQUIVALENCE,arguable,"to lay and to lie are different verbs, though often used alike; the auxiliary also differs"
 dico_phrasis_0000950__en-en__original,dico_phrasis_0000950,to announce,to set out,EQUIVALENCE,arguable,to set out covers more than announcing

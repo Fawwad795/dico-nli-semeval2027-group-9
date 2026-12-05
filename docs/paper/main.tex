@@ -1,6 +1,6 @@
 % Assignment 3 paper, LLM course, Group 9. ACL template, preprint mode (named authors, page numbers).
 % Build: latexmk -pdf main   (or pdflatex main && bibtex main && pdflatex main && pdflatex main)
-% Only Fawwad edits this file. Each section lives in sections/ and its owner replaces that one file.
+% Each section lives in its own file under sections/.
 \documentclass[11pt]{article}
 
 \usepackage[preprint]{acl}
@@ -108,10 +108,10 @@ categories fixed before any example was drawn.
 \newpage
 \input{sections/11-conclusion}
 
-% 12 References. The per-author files are folded into references.bib at the final assembly.
+% 12 References
 % The references start on their own page, after the twelve pages of main text.
 \clearpage
-\bibliography{references,references-shaheer,references-ahmad,references-aqib}
+\bibliography{references}
 
 \input{sections/A-appendix}
 

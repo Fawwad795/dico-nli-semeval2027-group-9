@@ -8,7 +8,7 @@ land in ``<dest>/<run-id>/<system>/<part>/``. ``--match <text>`` keeps only the 
 name contains the text, for example ``--part adapter --match lambda0.5``.
 
 ``modal volume get`` reports success in cases where it did not write what was asked for
-(``.claude/reference/pitfalls.md``, Modal item 5), so each part is fetched into an empty staging
+(for example when the local parent folder is missing), so each part is fetched into an empty staging
 folder, located there, moved into place and compared with the list of files the job writes
 (``PART_FILES`` in ``train_decoder.py``). The script exits with status 1 if anything is missing.
 A part that is already complete locally is skipped; ``--force`` fetches it again.

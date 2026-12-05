@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<title>Watch it read both ways</title>
+<title>Watch It Read Both Ways</title>
 <link rel="stylesheet" href="/__pcv__/pcv.css">
 <link rel="stylesheet" href="/design-system/tokens.css">
 <link rel="stylesheet" href="/design-system/components/bundle.css">
@@ -16,7 +16,7 @@
 <script>
 const D = window.DicoSlides, h = React.createElement;
 ReactDOM.flushSync(() => ReactDOM.createRoot(document.getElementById('host')).render(
-  h(D.Slide, {"kicker": "Demo · saved checkpoint, seed 13", "title": "Watch it read both ways", "number": 18, "footer": "Group 9", source: h(D.SourceNote,{"path": "experiments/2026-11-25-decoder-final-track1/probabilities/qwen2.5-1.5b-lora-lambda2-seed13__forward.csv", "seeds": "13 (one seed)", "dataCommit": "588968e"})}, h(D.DemoReadout,{"text1": "in a lush green field", "text2": "in the field", "forward": [0.00026083709, 0.998387, 2.7492026e-05, 0.00132464], "reverse": [0.00013971566, 5.1398518e-05, 0.9990994, 0.0007095347], "gold": "FORWARD_ENTAILMENT"}))));
+  h(D.Slide, {"kicker": "Demo · saved checkpoint, seed 13", "title": "Watch It Read Both Ways", "number": 16, "footer": "Group 9", source: h(D.SourceNote,{"path": "qwen2.5-1.5b-lora-lambda2-seed13__forward.csv", "seeds": "13 (one seed)", "dataCommit": "588968e"})}, h('div',{style:{paddingTop:'24px',width:'100%'}},h(D.DemoReadout,{"className": "dc-demo--compact", "headings": ["Phrase 1 \u2192 Phrase 2", "Phrase 2 \u2192 Phrase 1"], "text1": "A red and white double decker bus is parked", "text2": "Parked white double decker bus", "forward": [0.0010079204, 0.9754407, 0.00061133463, 0.022940168], "reverse": [0.0027613607, 0.08069877, 0.04894628, 0.8675936], "gold": "FORWARD_ENTAILMENT", "footnote": "Phrase 1: A red and white double decker bus is parked \u00b7 Phrase 2: Parked white double decker bus"})))));
 window.PCV_READY = document.fonts.ready;
 </script>
 </body>

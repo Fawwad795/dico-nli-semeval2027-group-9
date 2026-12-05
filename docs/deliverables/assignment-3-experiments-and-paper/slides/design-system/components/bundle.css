@@ -32,7 +32,7 @@ body { margin: 0; background: var(--surface); color: var(--ink); font-family: va
 .dc-slide__page { padding: 4px 18px; border-radius: var(--radius-pill); background: var(--surface-sunken); white-space: nowrap; }
 
 .dc-slide--title { justify-content: center; align-items: flex-start; gap: var(--space-4); }
-.dc-slide--title .dc-slide__title { font: 600 104px/1.0 var(--font-display); max-width: 1080px; }
+.dc-slide--title .dc-slide__title { font: 600 132px/1.0 var(--font-display); max-width: 1300px; }
 .dc-slide--title .dc-slide__lead { max-width: 1000px; }
 .dc-slide__people { font: 700 28px/1.4 var(--font-body); color: var(--ink-secondary); margin: var(--space-3) 0 0; max-width: 1000px; }
 .dc-slide__bubbles { position: absolute; right: 0; top: 0; width: 760px; height: 1080px; pointer-events: none; }

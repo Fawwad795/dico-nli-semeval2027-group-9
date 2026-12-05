@@ -3,3 +3,6 @@
   --pcv-rule: var(--line); --pcv-accent: var(--ink); --pcv-margin: var(--space-6);
   --pcv-font-display: var(--font-display); --pcv-font-text: var(--font-body);
 }
+
+/* Demo slide: a tighter card so it clears the title and the source line */
+.dc-demo.dc-demo--compact { padding: var(--space-4) var(--space-5); gap: var(--space-3); }

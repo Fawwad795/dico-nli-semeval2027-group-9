@@ -273,10 +273,25 @@
     "single-run": { glyph: "1×", text: "single run" }
   };
 
+  // The marks are drawn as SVG, not as text: the body font has no geometric shapes, and a
+  // fallback font would draw them at a different size and weight.
+  var MARKS = {
+    "shown-higher": function () { return h("path", { d: "M12 4 L21 19 L3 19 Z", fill: "currentColor" }); },
+    "shown-lower": function () { return h("path", { d: "M3 5 L21 5 L12 20 Z", fill: "currentColor" }); },
+    "mixed": function () { return h("path", { d: "M12 3 L21 12 L12 21 L3 12 Z", fill: "currentColor" }); },
+    "not-shown": function () { return h("circle", { cx: 12, cy: 12, r: 7.5, fill: "none", stroke: "currentColor", strokeWidth: 3 }); },
+    "non-inferior": function () { return h("path", { d: "M5 4 L19 9.5 L5 15 M5 20 L19 20", fill: "none", stroke: "currentColor", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round" }); },
+    "equivalent": function () { return h("path", { d: "M4 9 Q8 5 12 9 T20 9 M4 16 Q8 12 12 16 T20 16", fill: "none", stroke: "currentColor", strokeWidth: 3, strokeLinecap: "round" }); }
+  };
+
   function VerdictTag(props) {
-    var v = VERDICTS[props.verdict] || VERDICTS["not-shown"];
-    return h("span", { className: cx("dc-verdict", "dc-verdict--" + (VERDICTS[props.verdict] ? props.verdict : "not-shown"), props.className) },
-      h("span", { className: "dc-verdict__glyph", "aria-hidden": "true" }, v.glyph),
+    var key = VERDICTS[props.verdict] ? props.verdict : "not-shown";
+    var v = VERDICTS[key];
+    var mark = MARKS[key]
+      ? h("svg", { className: "dc-verdict__glyph", width: "0.9em", height: "0.9em", viewBox: "0 0 24 24", "aria-hidden": "true" }, MARKS[key]())
+      : h("span", { className: "dc-verdict__glyph", "aria-hidden": "true" }, v.glyph);
+    return h("span", { className: cx("dc-verdict", "dc-verdict--" + key, props.className) },
+      mark,
       props.children || v.text
     );
   }
@@ -325,8 +340,8 @@
     }
     return h("div", { className: cx("dc-demo", props.className) },
       h("div", { className: "dc-demo__orders" },
-        bars("(" + props.text1 + ", " + props.text2 + ")", fwd),
-        bars("(" + props.text2 + ", " + props.text1 + ")", rev)),
+        bars(props.headings ? props.headings[0] : "(" + props.text1 + ", " + props.text2 + ")", fwd),
+        bars(props.headings ? props.headings[1] : "(" + props.text2 + ", " + props.text1 + ")", rev)),
       h("div", { className: "dc-demo__answers" },
         h("span", { className: "dc-demo__label" }, "Single pass"), h("span", null, pairLine(single)),
         h("span", { className: "dc-demo__label" }, "Symmetrized"), h("span", null, pairLine([symAb, symBa])),

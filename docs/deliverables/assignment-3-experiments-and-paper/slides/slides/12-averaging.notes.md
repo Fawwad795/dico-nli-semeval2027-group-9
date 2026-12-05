@@ -1,1 +1,1 @@
-The clearest finding, and it needs no extra training. It also holds on the encoder with a smaller gain. Weighted F1 also rises but that is not shown. (35 s)
+The clearest result: averaging the two reads gets more pairs right in both orders, it needs no extra training, and it helps the encoder too. The weighted F1 gain is not shown. (30 s)

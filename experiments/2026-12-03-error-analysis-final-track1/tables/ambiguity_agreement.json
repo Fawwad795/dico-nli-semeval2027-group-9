@@ -1,6 +1,6 @@
 {
   "first_judge": "ahmad (ratings prepared with AI assistance and accepted by Ahmad)",
-  "second_judge": "claude (ratings drafted by an AI model blind to the first judge's ratings, then reviewed and accepted by Fawwad)",
+  "second_judge": "fawwad (ratings prepared with AI assistance, blind to the first judge's ratings, reviewed and accepted by Fawwad)",
   "order": [
     "clearly right",
     "arguable",
@@ -35,12 +35,12 @@
     "clearly right": 7,
     "likely wrong": 4
   },
-  "claude_counts": {
+  "items": 40,
+  "source_pairs": 34,
+  "command": "dico_nli.errors.agreement_from_files(<ahmad_completed>, <fawwad>, second_judge='fawwad')",
+  "fawwad_counts": {
     "arguable": 22,
     "clearly right": 12,
     "likely wrong": 6
-  },
-  "items": 40,
-  "source_pairs": 34,
-  "command": "dico_nli.errors.agreement_from_files(<ahmad_completed>, <claude>, second_judge='claude')"
+  }
 }

@@ -15,6 +15,6 @@
   "length_buckets": "total pair words: short <= 4, medium 5-7, long > 7",
   "repository_base": "32a3426cfd46b347af03e1cf010a0c7c70c2fb2e",
   "working_tree": "analysis code was uncommitted at run time; the exact code hash is recorded above and was later committed at analysis_code_commit",
-  "judgments": "Ahmad accepted 40 ratings prepared with AI assistance; Shaheer independent ratings and agreement pending",
+  "judgments": "Two sets of 40 ratings, each prepared with AI assistance and accepted by an author (Ahmad, Fawwad); the planned second judge did not rate the sample. Agreement in tables/ambiguity_agreement.json",
   "analysis_code_commit": "ac698750b29cc53c2319503fdd47fd77a0ca0308"
 }

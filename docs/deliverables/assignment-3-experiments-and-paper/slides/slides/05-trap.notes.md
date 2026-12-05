@@ -1,1 +1,1 @@
-This introduces the three official scores. SoftCons alone rewards a constant answer, so we always show it with the other two. (35 s)
+The three official scores. Always answering Equivalence is perfectly consistent and mostly wrong, so we never show SoftCons alone. (30 s)

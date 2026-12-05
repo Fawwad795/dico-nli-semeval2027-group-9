@@ -1,1 +1,1 @@
-In training, a consistency loss pulls the aligned answers together (strength lambda). At prediction, we average them: symmetrized decoding. (35 s)
+We read each pair in both orders. In training a consistency loss, with weight lambda, pulls the aligned answers together. At prediction we average them, which the paper calls symmetrized decoding. (30 s)
