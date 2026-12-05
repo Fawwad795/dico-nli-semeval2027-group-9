@@ -1,6 +1,6 @@
 # Slides
 
-`same-words-flipped-order.pdf` and `.pptx`: 16 slides for an 8-minute slot, built from `slides/*.html` on the DiCo-NLI Slides design system (`design-system/`). Each slide's speaker notes are in `slides/<slide>.notes.md`, with a time budget; together they come to 7 minutes, which leaves room for pauses within the slot. Every PPTX slide is a single image, so text is changed in the HTML and the deck is rebuilt; it cannot be edited in PowerPoint.
+`same-words-flipped-order.pdf` and `.pptx`: 16 slides for an 8-minute slot, built from `slides/*.html` on the DiCo-NLI Slides design system (`design-system/`). Each slide's speaker notes, in `slides/<slide>.notes.md` and on the PPTX notes pages, are the full script of what to say, with its spoken time and `[pause]` marks. Together the scripts come to about 7 minutes at 130 words a minute, which leaves room for pauses within the slot. Below each script, a preparation section, read before the talk and not aloud, explains the background, what every number on the slide means, and the likely questions with their answers. Every PPTX slide is a single image, so text is changed in the HTML and the deck is rebuilt; it cannot be edited in PowerPoint.
 
 ## Order
 

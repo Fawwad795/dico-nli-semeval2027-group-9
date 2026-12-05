@@ -5,7 +5,7 @@ Averaging the two orders is the strongest result. It raises \HardCons{} on every
 
 Three results went against our expectations. H6 is contradicted and H7 is not supported (\cref{sec:ablations}), and the decoder's lead over the encoder is not shown. The label-word variant, an ablation, has the highest weighted F1 of the trained systems on the development set (0.854 symmetrized). Choosing it after seeing that score would be selection on our test data, so the proposed system stays as fixed.
 
-These are measurements. We offer three explanations for them, and none is tested. Training on both orders may already teach most of the reversal rule, which leaves the consistency term little to do. Averaging may help because the more confident order is more often right. The runs without reversed negatives answer \NO{} less often, which could produce both their lower \NO{} F1 and their higher \HardCons{}.
+We offer three explanations for these measurements, and none of the three is tested. Training on both orders may already teach most of the reversal rule, which leaves the consistency term little to do. Averaging may help because the more confident order is more often right. The runs without reversed negatives answer \NO{} less often, which could produce both their lower \NO{} F1 and their higher \HardCons{}.
 
 The errors that remain are about whether a relation holds at all. Direction, the property the task is named for, is close to solved once the model is trained, while a third of the gold negatives still receive a relation (\cref{tab:error-rates}).
 

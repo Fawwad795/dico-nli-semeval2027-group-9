@@ -5,9 +5,9 @@
   <img alt="DiCo-NLI, SemEval-2027 Task 2: a phrase pair swaps order and its label flips from forward to backward entailment, consistent when reversed" src="assets/readme/hero-light.svg" width="1200">
 </picture>
 
-Given two short phrases in order, say how they relate: the same meaning, the first entails the second, the second entails the first, or neither. The scorer also shows every pair reversed. A system that answers "forward" one way has to answer "backward" the other, and two of the three official metrics, SoftCons and HardCons, measure exactly that. The third is weighted F1.
+A computer is given two short phrases and has to say how they relate: they mean the same thing, the first says more than the second, the second says more than the first, or neither. Then the same two phrases come back in the opposite order, and the answer has to flip to match. The task scores two things: how many answers are right, and whether the two orders agree.
 
-[Task page](https://inigolopezgazpio.net/SemEval-2027-Task-2-DiCo-NLI/) · [Data and official scorer](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI) · Tracks: English, Spanish, Basque and mixed. This project starts with English.
+[Task page](https://inigolopezgazpio.net/SemEval-2027-Task-2-DiCo-NLI/) · [Data and official scorer](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI) · The task has English, Spanish, Basque and mixed tracks. This project covers English.
 
 ## The four relations
 
@@ -16,20 +16,33 @@ Given two short phrases in order, say how they relate: the same meaning, the fir
   <img alt="EQUIVALENCE: each phrase entails the other. FORWARD_ENTAILMENT: the first entails the second. BACKWARD_ENTAILMENT: the second entails the first. NEGATIVE_OTHER: neither direction holds." src="assets/readme/relations-light.svg" width="1200">
 </picture>
 
-## Results
+## What we found
 
-None yet. The first target is the organizers' pilot baseline on the English dev set, DeBERTa-v3-base at weighted F1 0.75, SoftCons 0.84 and HardCons 0.79, reproduced with our own seed and config. Every number that lands here links to a folder under [experiments/](experiments/) holding its seed, data version, config and command. The dev set is our test set, because the official test set is released in January 2027.
+We trained a small, freely available AI language model (Qwen2.5-1.5B) to do the task, and compared it with a standard model built for this kind of task (DeBERTa-v3).
 
-## Assignments
+- **Training is what makes it work.** Untrained, the small model scores 27 out of 100 on the main score. Trained, it scores 84, level with the standard model's 81. The gap between those two is too small to call a winner.
+- **Reading each pair both ways helps.** When the model reads the two phrases in both orders and averages its two answers, the pairs it gets right in both orders rise from 80 to 87 in every 100. This needs no extra training.
+- **Our extra training rule did not clearly help.** We also trained the model with a rule that pushes its two answers to agree. Across three repeat runs, we could not tell it apart from training without the rule.
+- **Most mistakes are about whether the phrases are related at all.** The model rarely mixes up which phrase says more (about 1 pair in 100). More often, it finds a link where there is none: in a third of the unrelated pairs.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/timeline-dark.svg">
-  <img alt="Assignment 1, problem, literature and baseline, due 4 October 2026, in progress. Assignment 2, approach and experimental design, due 15 November 2026. Assignment 3, experiments, analysis and paper, due 4 December 2026." src="assets/readme/timeline-light.svg" width="1200">
-</picture>
+| Model | Main score (weighted F1) | Pairs right in both orders (HardCons) |
+|---|---:|---:|
+| Standard model, DeBERTa-v3 | 0.807 | 0.810 |
+| Small model, untrained | 0.267 | 0.087 |
+| Small model, trained, one reading | 0.823 | 0.799 |
+| Small model, trained, both readings averaged | 0.839 | 0.870 |
 
-Each assignment has a folder under [docs/deliverables/](docs/deliverables/) whose README lists its items and ticks them off as they land.
+Scores are on the task's development set, averaged over three runs; the official test set comes out on 10 January 2027. The [paper](docs/deliverables/assignment-3-experiments-and-paper/SemEval_Task2_DiCo_NLI_Group_9_Assignment_3.pdf) gives every result with its uncertainty, and the [slides](docs/deliverables/assignment-3-experiments-and-paper/slides/same-words-flipped-order.pdf) give the short version.
 
-## Quick start
+## The three assignments
+
+All three are submitted.
+
+1. Problem, literature and baseline (October 2026).
+2. Approach and experimental design (November 2026).
+3. Experiments, analysis and research paper (December 2026): the [paper](docs/deliverables/assignment-3-experiments-and-paper/SemEval_Task2_DiCo_NLI_Group_9_Assignment_3.pdf) and the [slides](docs/deliverables/assignment-3-experiments-and-paper/slides/same-words-flipped-order.pdf).
+
+## Run it yourself
 
 ```
 git clone https://github.com/Fawwad795/dico-nli-semeval2027-group-9.git
@@ -38,20 +51,20 @@ uv sync
 uv run pytest
 ```
 
-Requires [uv](https://docs.astral.sh/uv/). It installs Python 3.11 if the machine lacks it. Data download, the branch workflow, GPU access and the house rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Requires [uv](https://docs.astral.sh/uv/), which also installs Python 3.11 if needed. How to download the data and repeat every result is in the [reproducibility guide](docs/deliverables/assignment-3-experiments-and-paper/reproducibility/README.md).
 
-## Layout
+## What is where
 
-| Path | Holds |
+| Folder | Holds |
 |---|---|
-| [src/dico_nli/](src/dico_nli/) | Library code: data loading, baselines, the method, evaluation glue. Every module lands after its test |
-| [tests/](tests/) | `unit`, `integration` and `regression` tiers |
-| [experiments/](experiments/) | One folder per run family: config, seed, command, data version, promoted results |
-| [datasets/](datasets/) | Metadata and download instructions. Raw data stays out of git |
-| [notebooks/](notebooks/) | One notebook per experiment, grouped by assignment; run one headlessly to reproduce its folder under `experiments/` |
-| [docs/deliverables/](docs/deliverables/) | What is handed in for each of the three assignments |
-| [docs/research/](docs/research/) | Literature notes and the reading log |
-| [docs/paper/](docs/paper/) | The Assignment 3 paper and its figures |
+| [src/dico_nli/](src/dico_nli/) | The project's code: loading the data, the models, scoring |
+| [tests/](tests/) | Automated checks for that code |
+| [experiments/](experiments/) | One folder per experiment, with its settings and results |
+| [datasets/](datasets/) | Where the data comes from and how to download it; the data itself is not stored here |
+| [notebooks/](notebooks/) | Step-by-step notebooks that recreate each experiment's results |
+| [docs/deliverables/](docs/deliverables/) | What was handed in for the assignments |
+| [docs/research/](docs/research/) | Our notes on the research papers we read |
+| [docs/paper/](docs/paper/) | The source files and figures of the paper |
 
 ## Team
 
