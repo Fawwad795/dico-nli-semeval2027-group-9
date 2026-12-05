@@ -1,0 +1,31 @@
+LIVE MODE. Running a saved checkpoint: artifacts\decoder-final-track1\2026-11-25-decoder-final-wave-a\qwen2.5-1.5b-lora-lambda2-seed13\adapter on CPU.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   7%|▋         | 22/338 [00:00<00:02, 144.17it/s]Loading weights:  11%|█         | 37/338 [00:00<00:04, 62.16it/s] Loading weights:  14%|█▎        | 46/338 [00:00<00:04, 64.50it/s]Loading weights:  16%|█▌        | 54/338 [00:00<00:05, 53.22it/s]Loading weights:  18%|█▊        | 61/338 [00:01<00:06, 43.67it/s]Loading weights:  20%|██        | 68/338 [00:01<00:06, 43.73it/s]Loading weights:  22%|██▏       | 73/338 [00:01<00:06, 39.91it/s]Loading weights:  23%|██▎       | 78/338 [00:01<00:06, 37.19it/s]Loading weights:  25%|██▍       | 84/338 [00:01<00:07, 36.11it/s]Loading weights:  28%|██▊       | 95/338 [00:02<00:05, 41.89it/s]Loading weights:  30%|██▉       | 100/338 [00:02<00:05, 42.88it/s]Loading weights:  32%|███▏      | 107/338 [00:02<00:06, 35.37it/s]Loading weights:  33%|███▎      | 113/338 [00:02<00:05, 37.53it/s]Loading weights:  36%|███▌      | 120/338 [00:02<00:04, 43.85it/s]Loading weights:  37%|███▋      | 125/338 [00:02<00:05, 42.17it/s]Loading weights:  39%|███▉      | 131/338 [00:02<00:05, 35.54it/s]Loading weights:  42%|████▏     | 142/338 [00:03<00:04, 39.38it/s]Loading weights:  43%|████▎     | 147/338 [00:03<00:05, 37.40it/s]Loading weights:  46%|████▌     | 156/338 [00:03<00:04, 36.82it/s]Loading weights:  47%|████▋     | 160/338 [00:04<00:07, 22.53it/s]Loading weights:  53%|█████▎    | 178/338 [00:04<00:04, 38.68it/s]Loading weights:  54%|█████▍    | 183/338 [00:04<00:04, 35.61it/s]Loading weights:  57%|█████▋    | 191/338 [00:04<00:05, 29.01it/s]Loading weights:  60%|██████    | 203/338 [00:05<00:04, 32.21it/s]Loading weights:  63%|██████▎   | 213/338 [00:05<00:04, 29.97it/s]Loading weights:  67%|██████▋   | 225/338 [00:05<00:03, 33.97it/s]Loading weights:  68%|██████▊   | 229/338 [00:06<00:03, 32.12it/s]Loading weights:  70%|███████   | 238/338 [00:06<00:02, 39.07it/s]Loading weights:  72%|███████▏  | 243/338 [00:06<00:02, 32.99it/s]Loading weights:  73%|███████▎  | 247/338 [00:06<00:02, 31.88it/s]Loading weights:  74%|███████▍  | 251/338 [00:06<00:02, 32.24it/s]Loading weights:  75%|███████▌  | 255/338 [00:06<00:02, 30.84it/s]Loading weights:  78%|███████▊  | 263/338 [00:07<00:02, 27.99it/s]Loading weights:  80%|████████  | 272/338 [00:07<00:01, 34.86it/s]Loading weights:  82%|████████▏ | 276/338 [00:07<00:01, 35.36it/s]Loading weights:  83%|████████▎ | 280/338 [00:07<00:01, 32.80it/s]Loading weights:  85%|████████▍ | 287/338 [00:07<00:01, 27.47it/s]Loading weights:  87%|████████▋ | 295/338 [00:08<00:01, 24.34it/s]Loading weights:  92%|█████████▏| 311/338 [00:08<00:00, 36.70it/s]Loading weights:  93%|█████████▎| 316/338 [00:08<00:00, 36.06it/s]Loading weights:  95%|█████████▍| 321/338 [00:08<00:00, 27.22it/s]Loading weights: 100%|██████████| 338/338 [00:09<00:00, 37.33it/s]
+
+Prompt for order 1,2:
+<|im_start|>system
+You classify the semantic relation between two short phrases.<|im_end|>
+<|im_start|>user
+Phrase 1: is lying
+Phrase 2: laying
+
+Which relation holds?
+A. Equivalence: the two phrases mean the same.
+B. Forward entailment: Phrase 1 is more specific, so it entails Phrase 2.
+C. Backward entailment: Phrase 2 is more specific, so it entails Phrase 1.
+D. Other: neither phrase entails the other.
+
+Answer with one letter.<|im_end|>
+<|im_start|>assistant
+
+
+  label                  order 1,2  order 2,1  symmetrized
+  EQUIVALENCE                0.002      0.704        0.353
+  FORWARD_ENTAILMENT         0.001      0.003        0.002
+  BACKWARD_ENTAILMENT        0.001      0.003        0.002
+  NEGATIVE_OTHER             0.997      0.290        0.643
+  single pass  (1,2) NEGATIVE_OTHER; (2,1) EQUIVALENCE
+    official scorer, if this is a reversible pair: inconsistent
+  symmetrized  (1,2) NEGATIVE_OTHER; (2,1) NEGATIVE_OTHER
+    official scorer, if this is a reversible pair: inconsistent (NEGATIVE_OTHER in both orders)
+
+  Time from start to answer, imports and model load included: 58.0 s

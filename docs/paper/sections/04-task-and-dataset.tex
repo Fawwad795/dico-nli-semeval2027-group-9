@@ -1,10 +1,31 @@
 \section{Task and Dataset}
 \label{sec:task}
 
-DiCo-NLI classifies an ordered pair of phrases $(a,b)$ into four relations \citep{dico-nli-2027-task}: \EQ{} (equivalence), \FW{} ($a$ entails $b$), \BW{} ($b$ entails $a$), or \NO{} (none of the other three). For example, ``a young boy'' entails ``a boy'', while reversing the pair changes the label from \FW{} to \BW{}. For the reversible labels, the reversal operator leaves \EQ{} unchanged and exchanges \FW{} with \BW{}. We assume \NO{} remains \NO{} when reversed; the reference data provides no reversed twin for these negative instances, so this rule is not established by their paired labels.
+DiCo-NLI classifies an ordered pair of phrases $(a,b)$ into four relations \citep{dico-nli-2027-task}: \EQ{} (equivalence), \FW{} ($a$ entails $b$), \BW{} ($b$ entails $a$), or \NO{} (none of the other three). For example, ``a young boy'' entails ``a boy'', and reversing the pair changes the label from \FW{} to \BW{}. Reversal leaves \EQ{} unchanged and exchanges \FW{} with \BW{}. We assume that \NO{} stays \NO{} when reversed. The data give no reversed twin for the negative instances, so their labels do not establish this rule.
 
-We use the English track at data commit \texttt{588968e}. Its training split contains 3,042 ordered instances: 802 \EQ{}, 881 \FW{}, 881 \BW{}, and 478 \NO{}. The 660 development instances have 174, 190, 190, and 106 labels respectively. These counts and the pair structure are recorded in \url{experiments/2026-09-29-eda-track1/tables/label_distribution.csv} and \texttt{pair\_structure.csv} in the same folder. The 1,760 training source pairs comprise 1,282 reversible pairs and 478 negative instances; development has 383 source pairs, including 277 reversible pairs and 106 negatives.
+We use the English track at data commit \texttt{588968e}; \cref{tab:data} gives its sizes. \NO{} is the smallest class in both files. The official development set serves as our test set, because the official test set is released after this work ends. Checkpoints and other choices use a held-out 20\% of the training file, grouped by source pair so that both orders stay together. The two files share no pair identifiers, but seven unordered text pairs occur in both, and 155 of the 712 distinct development phrases (22\%) also occur in the training file. These overlaps limit how far a score can be read as generalization to unseen phrases.
 
-The official development split serves as the course test set. Checkpoints and other choices use a held-out 20\% of training, grouped by source pair so that both orders remain together; development is not used for selection. Train and development share no pair identifiers, but seven unordered text pairs occur in both, and 155 of 712 distinct development phrases (22\%) also occur in training. These overlap counts are from \url{experiments/2026-09-29-eda-track1/tables/train_dev_overlap.csv}, and limit how confidently we can interpret performance as generalization to wholly unseen phrases.
+No text is missing or empty. The training file has 43 groups of duplicate ordered pairs (51 extra rows) and the development set four (four extra rows). One training group has conflicting labels: ``South Africans'' paired with ``South Africa'' appears once as \FW{} and once as \NO{}. We train and score on the data as released. The files do not say whether a phrase comes from an image caption or a news headline, so we cannot score the two sources separately. Instance identifiers encode whether an example is a reversed copy and so can leak the label; they are kept for evaluation and excluded from the model's input.
+% experiments/2026-09-29-eda-track1/tables/label_distribution.csv, pair_structure.csv, train_dev_overlap.csv; findings.md
 
-The data-quality analysis found no missing or empty texts. It recorded 43 groups of duplicate ordered training pairs (51 extra rows) and four such groups in development (four extra rows). One training group has conflicting labels: ``South Africans'' paired with ``South Africa'' appears once as \FW{} and once as \NO{}. The source files and checks are documented in \url{experiments/2026-09-29-eda-track1/findings.md}. Reference files do not identify whether examples come from image captions or news headlines, so we cannot evaluate these sources separately. Instance identifiers encode whether an example is flipped and can leak the label; they are retained for evaluation but excluded from model inputs.
+\begin{table}[b]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Training & Development \\
+\midrule
+Instances & 3,042 & 660 \\
+Source pairs & 1,760 & 383 \\
+\quad reversible pairs & 1,282 & 277 \\
+\quad negative instances & 478 & 106 \\
+\midrule
+\EQ{} & 802 & 174 \\
+\FW{} & 881 & 190 \\
+\BW{} & 881 & 190 \\
+\NO{} & 478 & 106 \\
+\bottomrule
+\end{tabular}
+\caption{The English track: sizes and label counts.}
+\label{tab:data}
+\end{table}

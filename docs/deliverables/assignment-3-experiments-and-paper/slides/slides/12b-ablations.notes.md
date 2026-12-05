@@ -1,0 +1,1 @@
+Two variants. Dropping the reversed negatives from training raises HardCons but lowers the F1 of the negative label. Answering in words scores highest, but that is not shown, and we chose the system before seeing it. (30 s)

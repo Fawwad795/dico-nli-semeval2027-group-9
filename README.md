@@ -57,7 +57,7 @@ Requires [uv](https://docs.astral.sh/uv/). It installs Python 3.11 if the machin
 
 Muhammad Shaheer Saleh · Ahmad Imran · Syed Fawwad Ahmed · Aqib Raza
 
-Large Language Models course, semester 7, NUST. AI assistance on this repository is disclosed in [docs/governance/ai-usage-disclosure.md](docs/governance/ai-usage-disclosure.md).
+Large Language Models course, semester 7, NUST.
 
 ---
 

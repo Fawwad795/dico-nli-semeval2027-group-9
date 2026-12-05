@@ -1,4 +1,5 @@
-% Placeholder. Written last, from the merged sections (Syed Fawwad Ahmed).
 \begin{abstract}
-\emph{The abstract is written last, from the merged sections.}
+SemEval-2027 Task 2 (\href{https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI}{DiCo-NLI}) asks which of four relations holds between two short phrases in a fixed order, and checks that the answer stays compatible when the pair is reversed. We adapt a frozen Qwen2.5-1.5B-Instruct decoder with LoRA and enforce the reversal rule twice: with a consistency loss in training, and by averaging the predictions for the two orders at inference.
+
+On the English development set, with three seeds per system and a decision rule fixed in advance, LoRA brings the decoder from weighted F1 0.267 to 0.816, level with a fine-tuned DeBERTa-v3-base encoder (0.807). Averaging the two orders raises \HardCons{} by 0.071, to 0.870 against the encoder's 0.810. The consistency loss is not shown to help, and the lead over the encoder is not shown either. Two of our four hypotheses fail as stated. Negative pairs remain the hardest class.
 \end{abstract}

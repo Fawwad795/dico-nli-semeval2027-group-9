@@ -1,1 +1,1 @@
-There are 277 reversible pairs. Lambda 2 is the edge of the grid. (30 s)
+Our evidence is small: one test set, three seeds, and lambda 2 sits on the edge of our grid; we also assume Negative stays Negative. Each limit points to a next step; the official test set is released on 10 January 2027. (25 s)

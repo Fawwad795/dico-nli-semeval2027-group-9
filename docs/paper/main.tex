@@ -1,6 +1,6 @@
 % Assignment 3 paper, LLM course, Group 9. ACL template, preprint mode (named authors, page numbers).
 % Build: latexmk -pdf main   (or pdflatex main && bibtex main && pdflatex main && pdflatex main)
-% Only Fawwad edits this file. Each section lives in sections/ and its owner replaces that one file.
+% Each section lives in its own file under sections/.
 \documentclass[11pt]{article}
 
 \usepackage[preprint]{acl}
@@ -15,6 +15,10 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{float}
+% Lets a full-width table sit at the bottom of a page as well as at the top.
+\usepackage{dblfloatfix}
+% \FloatBarrier keeps each appendix's tables and figures inside that appendix.
+\usepackage{placeins}
 % Justified table cells. \hspace{0pt} lets TeX hyphenate a cell's first word, and the small stretch
 % allowance keeps short lines in narrow cells from spreading into wide gaps.
 \newcolumntype{L}[1]{>{\hspace{0pt}\emergencystretch=1em}p{#1}}
@@ -55,18 +59,22 @@
 \newcommand{\HardCons}{\textsc{HardCons}}
 \newcommand{\JS}{\operatorname{JS}}
 \newcommand{\CE}{\operatorname{CE}}
+% A mean with its standard deviation over seeds, the spread set smaller: \resms{0.839}{0.012}.
+\newcommand{\resms}[2]{#1\,{\scriptsize$\pm$#2}}
 
 \title{Flip the Pair, Keep the Logic:\\
 Reversal-Equivariant LoRA for Directionally Consistent\\
 Fine-Grained Natural Language Inference}
 
+% The author block is set smaller than the template's default, so the title carries the page:
+% names at the body size, registration numbers and the group line one step down, the link smallest.
 \author{
-  M. Shaheer Saleh \\ 467668 \And
-  Ahmad Imran \\ 462852 \And
-  Syed Fawwad Ahmed \\ 463933 \And
-  Aqib Raza \\ 461312 \AND
-  Group 9, Large Language Models course, NUST \\
-  \url{https://github.com/Fawwad795/dico-nli-semeval2027-group-9}
+  {\normalsize M. Shaheer Saleh} \\ {\small\mdseries 467668} \And
+  {\normalsize Ahmad Imran} \\ {\small\mdseries 462852} \And
+  {\normalsize Syed Fawwad Ahmed} \\ {\small\mdseries 463933} \And
+  {\normalsize Aqib Raza} \\ {\small\mdseries 461312} \AND
+  {\normalsize\mdseries Group 9, CS-417 Large Language Models, SEECS, NUST} \\
+  {\footnotesize\mdseries\url{https://github.com/Fawwad795/dico-nli-semeval2027-group-9}}
 }
 
 \begin{document}
@@ -96,10 +104,14 @@ categories fixed before any example was drawn.
 % 9 to 11
 \input{sections/09-comparison}
 \input{sections/10-discussion}
+% The conclusion starts the second column of its page.
+\newpage
 \input{sections/11-conclusion}
 
-% 12 References. The per-author files are folded into references.bib at the final assembly.
-\bibliography{references,references-shaheer,references-ahmad,references-aqib}
+% 12 References
+% The references start on their own page, after the twelve pages of main text.
+\clearpage
+\bibliography{references}
 
 \input{sections/A-appendix}
 

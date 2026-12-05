@@ -1,1 +1,1 @@
-Say who we are and the one question of the talk. (20 s)
+Who we are, and the one question of the talk. (15 s)

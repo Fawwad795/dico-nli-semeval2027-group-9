@@ -1,1 +1,1 @@
-Errors concentrate in the negative label. A negative answer on a reversible pair always counts as inconsistent. The category analysis is not in this deck yet. (30 s)
+Direction is almost solved: one percent of directional pairs flip. Most errors are about whether any relation holds, and a third of the negatives get one. Some gold labels, like this one, are arguable. (30 s)

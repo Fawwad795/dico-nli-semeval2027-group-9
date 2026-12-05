@@ -80,3 +80,16 @@ def test_agreement_files_align_ids_and_reject_incomplete(tmp_path):
     assert result['raw_agreement']==1 and result['weighted_kappa']==1
     pd.DataFrame({'instance_id':['a','b','c'],'shaheer_judgment':['','',''],'shaheer_reason':['','','']}).to_csv(b,index=False)
     with pytest.raises(ValueError): agreement_from_files(a,b,bootstrap_samples=20)
+
+
+def test_agreement_files_accept_a_named_second_judge(tmp_path):
+    import pandas as pd
+    from dico_nli.errors import agreement_from_files
+    a=tmp_path/'a.csv'; b=tmp_path/'b.csv'
+    pd.DataFrame({'instance_id':['a','b','c'],'ahmad_judgment':['clearly right','arguable','likely wrong'],'ahmad_reason':['a','b','c']}).to_csv(a,index=False)
+    pd.DataFrame({'instance_id':['c','a','b'],'second_judgment':['likely wrong','arguable','arguable'],'second_reason':['c','a','b']}).to_csv(b,index=False)
+    result=agreement_from_files(a,b,bootstrap_samples=20,second_judge='second')
+    assert result['raw_agreement']==pytest.approx(2/3)
+    assert result['second_counts']=={'arguable':2,'likely wrong':1}
+    assert result['table'].tolist()==[[0,1,0],[0,1,0],[0,0,1]]
+    with pytest.raises(ValueError): agreement_from_files(a,b,bootstrap_samples=20)

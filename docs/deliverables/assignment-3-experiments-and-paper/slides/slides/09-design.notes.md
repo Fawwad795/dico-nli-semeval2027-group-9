@@ -1,1 +1,1 @@
-DeBERTa is the encoder baseline. Lambda was chosen on validation data only. A difference is shown only if all three seeds agree. (30 s)
+Four systems: the DeBERTa encoder, the untrained decoder, the decoder trained with LoRA, and the same with the flip loss. Lambda was chosen on validation data only, and a difference counts as shown only if all three seeds agree. (25 s)

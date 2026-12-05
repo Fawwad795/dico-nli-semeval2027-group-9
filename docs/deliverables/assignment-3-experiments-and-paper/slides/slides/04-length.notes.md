@@ -1,1 +1,1 @@
-A model can lean on length alone, which is a shortcut. (25 s)
+The longer phrase often says more, so a model can lean on length alone. That is a shortcut we have to watch. (20 s)

@@ -1,0 +1,46 @@
+{
+  "first_judge": "ahmad (ratings prepared with AI assistance and accepted by Ahmad)",
+  "second_judge": "fawwad (ratings prepared with AI assistance, blind to the first judge's ratings, reviewed and accepted by Fawwad)",
+  "order": [
+    "clearly right",
+    "arguable",
+    "likely wrong"
+  ],
+  "table_rows_first_columns_second": [
+    [
+      6,
+      1,
+      0
+    ],
+    [
+      6,
+      20,
+      3
+    ],
+    [
+      0,
+      1,
+      3
+    ]
+  ],
+  "raw_agreement": 0.725,
+  "weighted_kappa": 0.5338983050847457,
+  "bootstrap_interval": [
+    0.2727272727272727,
+    0.7487437185929648
+  ],
+  "bootstrap_valid": 10000,
+  "ahmad_counts": {
+    "arguable": 29,
+    "clearly right": 7,
+    "likely wrong": 4
+  },
+  "items": 40,
+  "source_pairs": 34,
+  "command": "dico_nli.errors.agreement_from_files(<ahmad_completed>, <fawwad>, second_judge='fawwad')",
+  "fawwad_counts": {
+    "arguable": 22,
+    "clearly right": 12,
+    "likely wrong": 6
+  }
+}

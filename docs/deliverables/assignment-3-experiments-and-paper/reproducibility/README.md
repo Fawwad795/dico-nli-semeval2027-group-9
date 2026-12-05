@@ -13,7 +13,7 @@ Everything after step 6 reads committed files only, so steps 7 to 9 reproduce ev
 
 ## Execution order from a fresh clone
 
-Run every command from the repository root. On Windows use Git Bash. The `PYTHONIOENCODING=utf-8` prefix keeps the scorer and notebook output readable on Windows consoles.
+Run every command from the repository root. On Windows use Git Bash. The `PYTHONIOENCODING=utf-8` prefix keeps the scorer and notebook output readable on Windows consoles. On Windows, also run `export PYTHONUTF8=1` once in the shell before the notebooks: without it, `jupyter execute` reads the notebooks in the console's code page and writes the ± sign of the tables as `Â±`, so the regenerated tables no longer match the committed ones byte for byte. macOS and Linux need nothing extra.
 
 ### 1. Install the environment
 
@@ -85,7 +85,15 @@ Expected: about 20 to 30 s. The notebook asserts that the 84 prediction sets it 
 
 ### 8. Error analysis
 
-`notebooks/assignment-3/04_*` (Ahmad's error categories, rates, seeded examples and demo cases) runs after notebook 03 in the same way. It lands with its own pull request; this README is updated with its expected output then.
+```
+PYTHONIOENCODING=utf-8 uv run jupyter execute notebooks/assignment-3/04_error_analysis.ipynb
+```
+
+Expected: the notebook reads the final predictions of step 5 and the DeBERTa predictions, and rewrites the tables of `experiments/2026-12-03-error-analysis-final-track1/`: `error_table.csv` (one row per development instance), `category_rates.csv` and its per-seed copy, `changed_errors.csv`, `negative_counts.csv`, `stable_errors.csv`, the seeded `examples.csv` and `demo_cases.csv`, and the figure `figures/f5_error_rates.pdf`. The tables must match the committed ones, except that a few standard deviations in `category_rates.csv` can be written with a different 17th significant digit; read back as numbers they are equal to the committed ones (seen in the package test below). Three things to know:
+
+- The notebook leaves every judge file that already holds judgments (`tables/ambiguity_sample_*.csv`) as it is, and checks that its fresh seeded draw selects the same 40 instances, so the ratings of the ambiguity sample are never regenerated. The agreement between the two judges is computed by `dico_nli.errors.agreement_from_files`; the folder's own `README.md` gives the call.
+- The notebook also keeps the committed `config.json`, the record of the original run, and only checks its data commit and seeds. It prints whether the hash of `src/dico_nli/errors.py` still matches the recorded one; it does not, because the agreement function gained a parameter after the run, without changing any category rule.
+- The error-category word lists were written after the final predictions existed (deviation D11 in the paper's appendix), so this step reproduces the analysis and is not evidence that the categories were fixed in advance.
 
 ### 9. The paper
 
@@ -102,13 +110,32 @@ The LoRA adapters are about 17 MB each and are not in git. The three adapters of
 
 ## Building the zip
 
-The zip is built from tracked files only, so nothing ignored (`.venv/`, `artifacts/`, `datasets/dico-nli/`, build output) can enter it:
+The submitted zip holds the repository's files, minus:
+
+- the files that configure the team's coding assistant: `.claude/`, `CLAUDE.md`, `.mcp.json`, and the browser helpers in `scripts/lib/`;
+- the team's working documents: `CONTRIBUTING.md`, `docs/governance/`, the folder README of this assignment's deliverables, and the slide planning notes (`slides/brief.md`, `slides/storyboard.md`, `slides/art-direction.md`);
+- the Assignment 1 and 2 deliverables, which were graded separately, and the course's Assignment 3 brief;
+- `scripts/readme/build_assets.py`, which only redraws the images of the repository README, and `.gitignore`.
+
+Nothing that a step above reads is left out. Nothing ignored (`.venv/`, `artifacts/`, `datasets/dico-nli/`, build output) can enter the zip, because the list of files comes from git. From a clean checkout of the submitted commit:
 
 ```
-git archive --format=zip --prefix=dico-nli-group-9/ -o dico-nli-group-9-assignment-3.zip HEAD
+git archive --format=zip --prefix=dico-nli-group-9/ -o dico-nli-group-9-assignment-3.zip HEAD -- . ':!.claude' ':!CLAUDE.md' ':!.mcp.json' ':!CONTRIBUTING.md' ':!docs/governance' ':!.gitignore' ':!scripts/lib' ':!scripts/readme/build_assets.py' ':!docs/deliverables/assignment-1-problem-and-baseline' ':!docs/deliverables/assignment-2-approach-and-design' ':!docs/deliverables/assignment-3-experiments-and-paper/README.md' ':!docs/deliverables/assignment-3-experiments-and-paper/Assignment_3_Experiments_Analysis_and_Research_Paper.pdf' ':!docs/deliverables/assignment-3-experiments-and-paper/slides/brief.md' ':!docs/deliverables/assignment-3-experiments-and-paper/slides/storyboard.md' ':!docs/deliverables/assignment-3-experiments-and-paper/slides/art-direction.md'
 ```
 
 ## Test of the package from an empty folder
+
+### Submitted package, 5 December 2026
+
+Run on Windows 11, Git Bash, uv 0.11.7, with `PYTHONUTF8=1`, on the zip built from the working tree of the branch `assignment-3/final-assembly` with the exclusions above (824 files, 12.0 MB), unzipped into a new empty folder outside the repository:
+
+- `uv sync` completed. The data files copied from the organizers' clone matched all 6 checksums recorded in `datasets/dico-nli.json`.
+- `uv run pytest`: 218 passed, 1 skipped (the test that needs a git checkout, as below).
+- Notebook 03 ran without error; the regenerated `tables/` folder of `experiments/2026-11-30-results-track1/` is byte-identical to the one in the zip. Its figures and `config.json` are rewritten with new bytes, as expected.
+- Notebook 04 ran without error and left `config.json` unchanged. Of its tables, only `category_rates.csv` differs, in the last digit of some standard deviations as written; read back as numbers, all 189 rows are equal to the committed ones.
+- `latexmk` built the 18-page paper with no undefined reference or citation.
+
+### First package test, 30 November 2026
 
 Run on 30 November 2026, macOS 26 (Apple silicon), uv 0.9, on the zip of the branch `assignment-3/results-and-ablations` at the commit that added this README:
 

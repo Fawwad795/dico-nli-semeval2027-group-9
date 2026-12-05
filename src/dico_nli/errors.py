@@ -190,12 +190,14 @@ def negative_counts(table: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(records)
 
 
-def agreement_from_files(ahmad_path, shaheer_path, bootstrap_samples=10000, seed=13):
-    """Align independently completed judge CSVs by instance ID, then calculate agreement."""
+def agreement_from_files(ahmad_path, shaheer_path, bootstrap_samples=10000, seed=13, second_judge='shaheer'):
+    """Align independently completed judge CSVs by instance ID, then calculate agreement.
+    ``second_judge`` names the second file's columns, ``<name>_judgment`` and ``<name>_reason``."""
+    second=f'{second_judge}_judgment'
     ratings={'clearly right': 0, 'arguable': 1, 'likely wrong': 2}
     a=pd.read_csv(ahmad_path,keep_default_na=False)
     b=pd.read_csv(shaheer_path,keep_default_na=False)
-    for frame, field, reason in ((a,'ahmad_judgment','ahmad_reason'),(b,'shaheer_judgment','shaheer_reason')):
+    for frame, field, reason in ((a,'ahmad_judgment','ahmad_reason'),(b,second,f'{second_judge}_reason')):
         if 'instance_id' not in frame or field not in frame or reason not in frame or frame.instance_id.duplicated().any() or frame.instance_id.eq('').any():
             raise ValueError(f'invalid or duplicate instance IDs or missing {field}')
         frame[field]=frame[field].astype(str).str.strip().str.lower()
@@ -203,8 +205,8 @@ def agreement_from_files(ahmad_path, shaheer_path, bootstrap_samples=10000, seed
             raise ValueError(f'{field} and reasons must be complete; choices are clearly right, arguable, or likely wrong')
     if set(a.instance_id)!=set(b.instance_id):
         raise ValueError('the two judge files contain different instance IDs')
-    merged=a[['instance_id','ahmad_judgment']].merge(b[['instance_id','shaheer_judgment']],on='instance_id',validate='one_to_one').sort_values('instance_id')
-    result=agreement(merged.ahmad_judgment.map(ratings),merged.shaheer_judgment.map(ratings),bootstrap_samples=bootstrap_samples,seed=seed)
+    merged=a[['instance_id','ahmad_judgment']].merge(b[['instance_id',second]],on='instance_id',validate='one_to_one').sort_values('instance_id')
+    result=agreement(merged.ahmad_judgment.map(ratings),merged[second].map(ratings),bootstrap_samples=bootstrap_samples,seed=seed)
     result['ahmad_counts']=merged.ahmad_judgment.value_counts().to_dict()
-    result['shaheer_counts']=merged.shaheer_judgment.value_counts().to_dict()
+    result[f'{second_judge}_counts']=merged[second].value_counts().to_dict()
     return result
